@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Moda autoral inspirada na simplicidade da beleza, nas nuances das cores e na liberdade dos movimentos. Ateliê Elisa Melo.">
+  <meta name="theme-color" content="#1E244D">
+  <title>Ateliê Elisa Melo | Moda Autoral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { navy: { DEFAULT: '#1E244D', deep: '#151A38', light: '#2C346B' }, pearl: { DEFAULT: '#F6F4EF', light: '#FDFCF9', dark: '#EAE6DC' }, champagne: { DEFAULT: '#C5B388', dark: '#A8966B' }, ink: '#232742' },
+      fontFamily: { script: ['"Great Vibes"', 'cursive'], serif: ['"Cormorant Garamond"', 'serif'], sans: ['"Montserrat"', 'sans-serif'] }
+    } } };
+  </script>
+  <style>
+    .bg-pearl-texture { background-color:#F6F4EF; background-image:radial-gradient(rgba(197,179,136,.14) 1px,transparent 0),radial-gradient(rgba(30,36,77,.04) 1px,transparent 0); background-size:32px 32px; background-position:0 0,16px 16px; }
+    .bg-navy-texture { background:linear-gradient(145deg,#222957 0%,#1E244D 50%,#151A38 100%); }
+    .shadow-atelier { box-shadow:0 15px 35px -10px rgba(21,26,56,.12); }
+    .fade-in-up { opacity:0; transform:translateY(20px); transition:opacity .8s ease-out,transform .8s ease-out; }
+    .fade-in-up.visible { opacity:1; transform:translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } .fade-in-up { opacity:1; transform:none; } }
+  </style>
+</head>
+<body class="bg-pearl-light text-ink font-sans antialiased selection:bg-navy selection:text-pearl-light">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-pearl/10 bg-navy/95 text-pearl-light backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="#inicio" class="group flex items-center gap-2" aria-label="Início - Ateliê Elisa Melo">
+        <span class="text-3xl text-champagne" aria-hidden="true">❧</span><span class="font-script text-3xl transition-colors group-hover:text-champagne">Elisa Melo</span>
+      </a>
+      <nav class="hidden items-center space-x-8 text-xs font-light uppercase tracking-widest md:flex" aria-label="Navegação principal">
+        <a href="#essencia" class="py-2 transition-colors hover:text-champagne">A Essência</a><a href="#colecao" class="py-2 transition-colors hover:text-champagne">Coleção</a><a href="#sob-medida" class="py-2 transition-colors hover:text-champagne">O Ateliê</a><a href="#contato" class="py-2 transition-colors hover:text-champagne">Contato</a>
+      </nav>
+      <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="hidden rounded-full border border-champagne/60 px-5 py-2.5 text-xs uppercase tracking-widest transition-all hover:bg-champagne hover:text-navy-deep md:block">Atendimento</a>
+      <button id="mobile-menu-btn" type="button" class="rounded-lg p-2 text-pearl-light hover:text-champagne focus:outline-none focus:ring-2 focus:ring-champagne md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/><path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden space-y-3 border-b border-pearl/10 bg-navy-deep px-6 pb-7 pt-3 md:hidden" aria-label="Navegação móvel">
+      <a href="#essencia" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">A Essência</a><a href="#colecao" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Coleção</a><a href="#sob-medida" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">O Ateliê</a><a href="#contato" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Contato</a>
+      <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Vim%20pelo%20site%20do%20Ateli%C3%AA." target="_blank" rel="noopener noreferrer" class="block rounded-full bg-champagne py-3 text-center text-xs font-medium uppercase tracking-widest text-navy-deep">Falar no WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-texture px-4 pb-16 pt-28 text-pearl-light">
+      <div class="pointer-events-none absolute inset-4 rounded-2xl border border-pearl/15 sm:inset-8"></div>
+      <div class="fade-in-up relative z-10 mx-auto max-w-3xl text-center">
+        <div class="mb-6 flex flex-col items-center">
+          <span class="mb-1 text-5xl text-champagne" aria-hidden="true">❧</span><span class="font-serif text-lg uppercase tracking-[.35em]">Ateliê</span><h1 class="font-script text-7xl text-pearl-light sm:text-8xl">Elisa Melo</h1><span class="mt-2 text-champagne" aria-hidden="true">✦ ───────── ❦ ───────── ✦</span>
+        </div>
+        <div class="mx-auto mb-8 h-px w-16 bg-champagne/60"></div>
+        <p class="mb-10 px-2 font-serif text-2xl italic leading-relaxed text-pearl sm:text-3xl md:text-4xl">“Moda autoral inspirada na simplicidade da beleza, nas nuances das cores e na liberdade dos movimentos.”</p>
+        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#colecao" class="w-full rounded-full bg-pearl-light px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-navy shadow-lg transition-all hover:bg-champagne hover:text-navy-deep sm:w-auto">Explorar Peças</a>
+          <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Gostaria%20de%20conhecer%20mais%20sobre%20as%20pe%C3%A7as%20do%20Ateli%C3%AA." target="_blank" rel="noopener noreferrer" class="w-full rounded-full border border-pearl/40 px-8 py-3.5 text-xs uppercase tracking-widest transition-all hover:border-champagne hover:text-champagne sm:w-auto">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="essencia" class="bg-pearl-light px-4 py-20 sm:px-6 sm:py-28">
+      <div class="mx-auto max-w-4xl">
+        <div class="fade-in-up relative rounded-2xl border border-navy/10 bg-pearl-texture p-8 shadow-atelier sm:p-14 md:p-20">
+          <span class="pointer-events-none absolute left-4 top-3 font-serif text-5xl text-navy/70" aria-hidden="true">❧</span><span class="pointer-events-none absolute right-4 top-3 -scale-x-100 font-serif text-5xl text-navy/70" aria-hidden="true">❧</span><span class="pointer-events-none absolute bottom-3 left-4 -scale-y-100 font-serif text-5xl text-navy/70" aria-hidden="true">❧</span><span class="pointer-events-none absolute bottom-3 right-4 -scale-x-100 -scale-y-100 font-serif text-5xl text-navy/70" aria-hidden="true">❧</span>
+          <div class="relative z-10 mx-auto max-w-2xl text-center">
+            <span class="mb-3 block text-xs font-medium uppercase tracking-[.25em] text-champagne-dark">Nossa História &amp; Inspiração</span><h2 class="mb-8 font-serif text-3xl font-semibold text-navy sm:text-4xl md:text-5xl">A Essência do Ateliê</h2>
+            <div class="space-y-5 text-base font-light leading-relaxed text-ink/90 sm:text-lg">
+              <p>Cada criação nasce do olhar atento ao movimento das imagens, das luzes e das cores que revelam a beleza natural de Mato Grosso. Nascida e criada em Cáceres, com forte inclinação para as artes, trago nas memórias de família o encantamento pelas paisagens e pelo céu mato-grossense.</p>
+              <p>Acredito que essas raízes moldam cada traço, escolha de tecido e caimento. No <strong class="font-medium text-navy">Ateliê Elisa Melo</strong>, cada peça é pensada para unir fluidez, conforto e identidade — respeitando a naturalidade de quem veste.</p>
+              <p class="pt-4 font-serif text-2xl italic text-navy sm:text-3xl">“Afinal, vestir é uma forma de se expressar!”</p>
+            </div>
+            <div class="mt-8 flex justify-center border-t border-navy/10 pt-6"><span class="font-script text-3xl text-navy">Elisa Melo</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="colecao" class="border-t border-navy/5 bg-pearl/60 px-4 py-20 sm:px-6 sm:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="fade-in-up mx-auto mb-16 max-w-2xl text-center"><span class="mb-3 block text-xs font-medium uppercase tracking-[.25em] text-champagne-dark">Criações Exclusivas</span><h2 class="mb-4 font-serif text-3xl font-semibold text-navy sm:text-4xl md:text-5xl">Vitrine do Ateliê</h2><p class="text-sm font-light text-ink/75 sm:text-base">Peças autorais desenvolvidas com cuidado artesanal. Selecione uma criação abaixo para consultar disponibilidade, medidas e encomendas.</p></div>
+        <div class="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-3">
+          <article class="fade-in-up group flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-pearl-light shadow-sm transition-all duration-300 hover:shadow-atelier">
+            <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-pearl-dark/70"><img src="" alt="Peça 01 - Ateliê Elisa Melo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"><div class="hidden flex-col items-center justify-center p-6 text-center text-navy/50"><svg class="mb-3 h-10 w-10 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span class="font-serif text-xl italic text-navy/70">Nova Criação</span><span class="mt-1 text-xs uppercase tracking-widest">Espaço para Foto</span></div></div>
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7"><div><h3 class="mb-2 font-serif text-2xl font-semibold text-navy">Nome da Peça 01</h3><p class="mb-4 text-sm font-light leading-relaxed text-ink/75">Adicione aqui os detalhes do tecido, caimento, cores disponíveis e inspirações desta peça.</p></div><div class="border-t border-navy/10 pt-4"><div class="mb-4 flex items-baseline justify-between"><span class="text-xs uppercase tracking-widest text-ink/60">Valor</span><span class="font-serif text-2xl font-semibold text-navy">R$ --,--</span></div><a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Tenho%20interesse%20na%20pe%C3%A7a%2001%20do%20site." target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-navy px-4 py-3 text-center text-xs font-medium uppercase tracking-widest text-pearl-light transition-colors hover:bg-navy-light">Consultar / Encomendar</a></div></div>
+          </article>
+          <article class="fade-in-up group flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-pearl-light shadow-sm transition-all duration-300 hover:shadow-atelier">
+            <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-pearl-dark/70"><img src="" alt="Peça 02 - Ateliê Elisa Melo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"><div class="hidden flex-col items-center justify-center p-6 text-center text-navy/50"><svg class="mb-3 h-10 w-10 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span class="font-serif text-xl italic text-navy/70">Nova Criação</span><span class="mt-1 text-xs uppercase tracking-widest">Espaço para Foto</span></div></div>
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7"><div><h3 class="mb-2 font-serif text-2xl font-semibold text-navy">Nome da Peça 02</h3><p class="mb-4 text-sm font-light leading-relaxed text-ink/75">Adicione aqui os detalhes do tecido, caimento, cores disponíveis e inspirações desta peça.</p></div><div class="border-t border-navy/10 pt-4"><div class="mb-4 flex items-baseline justify-between"><span class="text-xs uppercase tracking-widest text-ink/60">Valor</span><span class="font-serif text-2xl font-semibold text-navy">R$ --,--</span></div><a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Tenho%20interesse%20na%20pe%C3%A7a%2002%20do%20site." target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-navy px-4 py-3 text-center text-xs font-medium uppercase tracking-widest text-pearl-light transition-colors hover:bg-navy-light">Consultar / Encomendar</a></div></div>
+          </article>
+          <article class="fade-in-up group flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-pearl-light shadow-sm transition-all duration-300 hover:shadow-atelier">
+            <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-pearl-dark/70"><img src="" alt="Peça 03 - Ateliê Elisa Melo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"><div class="hidden flex-col items-center justify-center p-6 text-center text-navy/50"><svg class="mb-3 h-10 w-10 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span class="font-serif text-xl italic text-navy/70">Nova Criação</span><span class="mt-1 text-xs uppercase tracking-widest">Espaço para Foto</span></div></div>
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7"><div><h3 class="mb-2 font-serif text-2xl font-semibold text-navy">Nome da Peça 03</h3><p class="mb-4 text-sm font-light leading-relaxed text-ink/75">Adicione aqui os detalhes do tecido, caimento, cores disponíveis e inspirações desta peça.</p></div><div class="border-t border-navy/10 pt-4"><div class="mb-4 flex items-baseline justify-between"><span class="text-xs uppercase tracking-widest text-ink/60">Valor</span><span class="font-serif text-2xl font-semibold text-navy">R$ --,--</span></div><a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Tenho%20interesse%20na%20pe%C3%A7a%2003%20do%20site." target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-navy px-4 py-3 text-center text-xs font-medium uppercase tracking-widest text-pearl-light transition-colors hover:bg-navy-light">Consultar / Encomendar</a></div></div>
+          </article>
+        </div>
+        <p class="mt-8 text-center text-xs text-ink/60">Para adicionar peças, copie um cartão e atualize foto, nome, descrição, valor e mensagem do WhatsApp.</p>
+      </div>
+    </section>
+
+    <section id="sob-medida" class="bg-pearl-light px-4 py-20 sm:px-6 sm:py-24">
+      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 text-center md:grid-cols-3">
+        <article class="fade-in-up rounded-2xl border border-navy/10 bg-pearl/50 p-8"><div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-navy text-pearl-light"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div><h3 class="mb-3 font-serif text-2xl font-semibold text-navy">Design Autoral</h3><p class="text-sm font-light leading-relaxed text-ink/75">Criações exclusivas pensadas fora da produção em massa, valorizando a autenticidade e a expressão individual.</p></article>
+        <article class="fade-in-up rounded-2xl border border-navy/10 bg-pearl/50 p-8"><div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-navy text-pearl-light"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3 class="mb-3 font-serif text-2xl font-semibold text-navy">Liberdade &amp; Fluidez</h3><p class="text-sm font-light leading-relaxed text-ink/75">Modelagens e tecidos selecionados para proporcionar leveza, caimento natural e conforto em cada movimento.</p></article>
+        <article class="fade-in-up rounded-2xl border border-navy/10 bg-pearl/50 p-8"><div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-navy text-pearl-light"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div><h3 class="mb-3 font-serif text-2xl font-semibold text-navy">Cuidado Artesanal</h3><p class="text-sm font-light leading-relaxed text-ink/75">Atendimento próximo e direto com o ateliê, garantindo acabamento impecável e atenção aos detalhes.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" class="bg-navy-texture border-t border-pearl/10 px-4 pb-10 pt-16 text-pearl-light sm:px-6">
+    <div class="mx-auto max-w-5xl text-center">
+      <div class="mb-6 flex flex-col items-center"><span class="text-4xl text-champagne" aria-hidden="true">❧</span><span class="font-serif text-sm uppercase tracking-[.3em]">Ateliê</span><span class="font-script text-6xl">Elisa Melo</span></div>
+      <p class="mx-auto mb-8 max-w-md font-serif text-xl italic text-pearl/80">Simplicidade, cor e movimento em cada criação.</p>
+      <div class="mb-12 flex flex-col items-center justify-center gap-4 text-sm sm:flex-row sm:gap-8">
+        <a href="https://wa.me/5565999663668" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 rounded-full bg-pearl/10 px-5 py-2.5 transition-all hover:bg-champagne hover:text-navy-deep"><span aria-hidden="true">☏</span><span>(65) 99966-3668</span></a>
+        <a href="https://instagram.com/elisameloatelie" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 rounded-full bg-pearl/10 px-5 py-2.5 transition-all hover:bg-champagne hover:text-navy-deep"><span aria-hidden="true">◎</span><span>@elisameloatelie</span></a>
+      </div>
+      <div class="flex flex-col items-center justify-between gap-2 border-t border-pearl/10 pt-8 text-xs text-pearl/50 sm:flex-row"><p>&copy; <span id="current-year"></span> Ateliê Elisa Melo. Todos os direitos reservados.</p><p>Mato Grosso • Brasil</p></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Gostaria%20de%20atendimento%20do%20Ateli%C3%AA." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-champagne/50 bg-navy text-2xl text-pearl-light shadow-xl transition-all hover:scale-105 hover:bg-champagne hover:text-navy-deep">☏</a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      const button = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const setMenuOpen = (isOpen) => {
+        menu.classList.toggle('hidden', !isOpen);
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+      };
+      button.addEventListener('click', () => setMenuOpen(menu.classList.contains('hidden')));
+      menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.fade-in-up').forEach((element) => observer.observe(element));
+      } else {
+        document.querySelectorAll('.fade-in-up').forEach((element) => element.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
