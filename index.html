@@ -96,15 +96,69 @@
             <div class="flex flex-1 flex-col justify-between p-6 sm:p-7"><div><h3 class="mb-2 font-serif text-2xl font-semibold text-navy">Nome da Peça 03</h3><p class="mb-4 text-sm font-light leading-relaxed text-ink/75">Adicione aqui os detalhes do tecido, caimento, cores disponíveis e inspirações desta peça.</p></div><div class="border-t border-navy/10 pt-4"><div class="mb-4 flex items-baseline justify-between"><span class="text-xs uppercase tracking-widest text-ink/60">Valor</span><span class="font-serif text-2xl font-semibold text-navy">R$ --,--</span></div><a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Tenho%20interesse%20na%20pe%C3%A7a%2003%20do%20site." target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-navy px-4 py-3 text-center text-xs font-medium uppercase tracking-widest text-pearl-light transition-colors hover:bg-navy-light">Consultar / Encomendar</a></div></div>
           </article>
         </div>
-        <div class="mx-auto mt-12 max-w-4xl rounded-2xl border border-navy/15 bg-pearl-light p-6 text-center shadow-sm sm:p-8">
+       <div id="bloco-encomendas" class="mx-auto mt-12 max-w-5xl rounded-2xl border border-navy/15 bg-pearl-light p-6 text-center shadow-sm sm:p-8">
   <span class="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-navy/60">Criações Sob Encomenda</span>
   <h3 class="font-serif text-2xl font-semibold text-navy sm:text-3xl">
-    Peças autorais feitas para o seu momento
+    Peças autorais pensadas para cada ocasião
   </h3>
   <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-navy/80 sm:text-base">
-    Além da coleção pronta, o ateliê desenvolve criações exclusivas sob encomenda para festas e eventos — como formaturas, aniversários e casamentos, tanto para noivas quanto para madrinhas — desenhadas e ajustadas de acordo com o estilo e o gosto de quem contrata.
+    Além das peças da coleção, desenvolvemos criações exclusivas sob encomenda para festas e eventos — incluindo formaturas, aniversários e casamentos, tanto para noivas quanto para madrinhas — elaboradas com olhar autoral de acordo com o estilo e o gosto de quem contrata.
   </p>
-  <div class="mt-6">
+
+  <!-- Álbum / Carrossel de Vestidos Autorais -->
+  <div class="mt-8 text-left">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h4 class="font-serif text-xl font-semibold text-navy">Álbum de vestidos sob encomenda</h4>
+        <p class="text-xs text-navy/70 sm:text-sm">Peças criadas para eventos, formaturas, casamentos, noivas e madrinhas.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="btn-carrossel-prev"
+          aria-label="Vestido anterior"
+          class="rounded-full border border-navy/25 bg-pearl-light px-3.5 py-2 text-xs font-medium text-navy transition hover:bg-navy hover:text-pearl-light"
+        >
+          ← Anterior
+        </button>
+        <button
+          type="button"
+          id="btn-carrossel-next"
+          aria-label="Próximo vestido"
+          class="rounded-full border border-navy/25 bg-pearl-light px-3.5 py-2 text-xs font-medium text-navy transition hover:bg-navy hover:text-pearl-light"
+        >
+          Próximo →
+        </button>
+      </div>
+    </div>
+
+    <!-- Vista em Carrossel (aparece quando a galeria completa está fechada) -->
+    <div id="carrossel-container" class="relative overflow-hidden rounded-xl border border-navy/15 bg-pearl-dark/40 p-3 sm:p-4">
+      <div id="carrossel-trilho" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 transition-all duration-300"></div>
+
+      <!-- Indicadores do Carrossel -->
+      <div id="carrossel-dots" class="mt-4 flex items-center justify-center gap-2"></div>
+    </div>
+
+    <!-- Vista Expandida com as 10 Imagens (aparece ao clicar em "Ver mais") -->
+    <div id="galeria-completa-container" class="hidden rounded-xl border border-navy/15 bg-pearl-dark/40 p-3 sm:p-4">
+      <div id="galeria-completa-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"></div>
+    </div>
+
+    <!-- Botão "Ver mais" / "Ver menos" -->
+    <div class="mt-5 flex justify-center">
+      <button
+        type="button"
+        id="btn-ver-mais-vestidos"
+        class="inline-flex items-center justify-center rounded-full border border-navy bg-transparent px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-navy transition hover:bg-navy hover:text-pearl-light sm:text-sm"
+      >
+        Ver mais vestidos (10 fotos)
+      </button>
+    </div>
+  </div>
+
+  <!-- Botão WhatsApp -->
+  <div class="mt-8 border-t border-navy/10 pt-6">
     <a
       href="https://wa.me/5565999663668?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20Elisa%20Melo%20e%20gostaria%20de%20falar%20com%20a%20vendedora%20para%20mais%20detalhes%20sobre%20pedidos%20sob%20encomenda%20(festas%2C%20eventos%2C%20formaturas%2C%20anivers%C3%A1rios%2C%20casamentos%2C%20noiva%20ou%20madrinhas)%20e%20cria%C3%A7%C3%B5es%20autorais%20no%20meu%20estilo."
       target="_blank"
@@ -115,6 +169,161 @@
     </a>
   </div>
 </div>
+
+<!-- Modal simples para ampliar qualquer vestido ao clicar -->
+<div id="modal-vestido" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="fecharModalVestido(event)">
+  <div class="relative max-h-[90vh] max-w-2xl overflow-hidden rounded-2xl bg-pearl-light p-3 shadow-xl" onclick="event.stopPropagation()">
+    <button
+      type="button"
+      onclick="fecharModalVestido()"
+      aria-label="Fechar imagem"
+      class="absolute right-5 top-5 z-10 rounded-full bg-navy/85 px-3 py-1 text-xs font-medium text-pearl-light hover:bg-navy"
+    >
+      ✕ Fechar
+    </button>
+    <img id="modal-vestido-img" src="" alt="" class="max-h-[75vh] w-full rounded-xl object-contain bg-pearl-dark/40">
+    <p id="modal-vestido-legenda" class="mt-3 text-center font-serif text-lg text-navy"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Troque os nomes abaixo pelos nomes exatos dos 10 arquivos de imagem no seu repositório
+    const vestidosAutorais = [
+      { src: "ex-1.jpeg", titulo: "Vestido Sob Encomenda 01", ocasião: "Noiva / Casamento" },
+      { src: "ex-2.jpeg", titulo: "Vestido Sob Encomenda 02", ocasião: "Madrinhas" },
+      { src: "ex-3.jpeg", titulo: "Vestido Sob Encomenda 03", ocasião: "Formatura" },
+      { src: "ex-4.jpeg", titulo: "Vestido Sob Encomenda 04", ocasião: "Festa & Gala" },
+      { src: "vestido-05.jpg", titulo: "Vestido Sob Encomenda 05", ocasião: "Aniversário" },
+      { src: "vestido-06.jpg", titulo: "Vestido Sob Encomenda 06", ocasião: "Evento Especial" },
+      { src: "vestido-07.jpg", titulo: "Vestido Sob Encomenda 07", ocasião: "Noiva" },
+      { src: "vestido-08.jpg", titulo: "Vestido Sob Encomenda 08", ocasião: "Madrinhas" },
+      { src: "vestido-09.jpg", titulo: "Vestido Sob Encomenda 09", ocasião: "Formatura" },
+      { src: "vestido-10.jpg", titulo: "Vestido Sob Encomenda 10", ocasião: "Criação Autoral" }
+    ];
+
+    let indiceAtual = 0;
+    let expandido = false;
+
+    const trilho = document.getElementById("carrossel-trilho");
+    const dotsContainer = document.getElementById("carrossel-dots");
+    const carrosselContainer = document.getElementById("carrossel-container");
+    const galeriaCompletaContainer = document.getElementById("galeria-completa-container");
+    const galeriaCompletaGrid = document.getElementById("galeria-completa-grid");
+    const btnVerMais = document.getElementById("btn-ver-mais-vestidos");
+    const btnPrev = document.getElementById("btn-carrossel-prev");
+    const btnNext = document.getElementById("btn-carrossel-next");
+
+    function itensPorTela() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function criarCardVestido(item) {
+      return `
+        <div
+          onclick="abrirModalVestido('${item.src}', '${item.titulo} — ${item.ocasião}')"
+          class="group cursor-pointer overflow-hidden rounded-xl border border-navy/10 bg-pearl-light shadow-sm transition hover:-translate-y-0.5"
+        >
+          <div class="aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70">
+            <img
+              src="${item.src}"
+              alt="${item.titulo}"
+              loading="lazy"
+              class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-3 text-center">
+            <p class="font-serif text-base font-semibold text-navy">${item.titulo}</p>
+            <span class="mt-0.5 block text-xs text-navy/65">${item.ocasião}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizarCarrossel() {
+      const qtd = itensPorTela();
+      const maxIndice = Math.max(0, vestidosAutorais.length - qtd);
+      if (indiceAtual > maxIndice) indiceAtual = maxIndice;
+
+      const visiveis = vestidosAutorais.slice(indiceAtual, indiceAtual + qtd);
+      trilho.innerHTML = visiveis.map(criarCardVestido).join("");
+
+      const totalPaginas = maxIndice + 1;
+      dotsContainer.innerHTML = Array.from({ length: totalPaginas }, (_, i) => {
+        const ativo = i === indiceAtual;
+        return `
+          <button
+            type="button"
+            aria-label="Ir para slide ${i + 1}"
+            onclick="irParaSlide(${i})"
+            class="h-2.5 rounded-full transition-all ${ativo ? "w-6 bg-navy" : "w-2.5 bg-navy/25 hover:bg-navy/50"}"
+          ></button>
+        `;
+      }).join("");
+    }
+
+    function renderizarGaleriaCompleta() {
+      galeriaCompletaGrid.innerHTML = vestidosAutorais.map(criarCardVestido).join("");
+    }
+
+    window.irParaSlide = function (idx) {
+      indiceAtual = idx;
+      renderizarCarrossel();
+    };
+
+    window.abrirModalVestido = function (src, legenda) {
+      const modal = document.getElementById("modal-vestido");
+      document.getElementById("modal-vestido-img").src = src;
+      document.getElementById("modal-vestido-legenda").textContent = legenda;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.fecharModalVestido = function () {
+      const modal = document.getElementById("modal-vestido");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    btnPrev.addEventListener("click", function () {
+      const qtd = itensPorTela();
+      const maxIndice = Math.max(0, vestidosAutorais.length - qtd);
+      indiceAtual = indiceAtual <= 0 ? maxIndice : indiceAtual - 1;
+      renderizarCarrossel();
+    });
+
+    btnNext.addEventListener("click", function () {
+      const qtd = itensPorTela();
+      const maxIndice = Math.max(0, vestidosAutorais.length - qtd);
+      indiceAtual = indiceAtual >= maxIndice ? 0 : indiceAtual + 1;
+      renderizarCarrossel();
+    });
+
+    btnVerMais.addEventListener("click", function () {
+      expandido = !expandido;
+      if (expandido) {
+        carrosselContainer.classList.add("hidden");
+        galeriaCompletaContainer.classList.remove("hidden");
+        btnPrev.classList.add("hidden");
+        btnNext.classList.add("hidden");
+        btnVerMais.textContent = "Ver menos (voltar ao carrossel)";
+      } else {
+        galeriaCompletaContainer.classList.add("hidden");
+        carrosselContainer.classList.remove("hidden");
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.remove("hidden");
+        btnVerMais.textContent = "Ver mais vestidos (10 fotos)";
+      }
+    });
+
+    window.addEventListener("resize", renderizarCarrossel);
+
+    renderizarCarrossel();
+    renderizarGaleriaCompleta();
+  })();
+</script>
         </section>
         <p class="mt-8 text-center text-xs text-ink/60">Para adicionar peças, copie um cartão e atualize foto, nome, descrição, valor e mensagem do WhatsApp.</p>
       </div>
