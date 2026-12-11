@@ -35,7 +35,63 @@
       <nav class="hidden items-center space-x-8 text-xs font-light uppercase tracking-widest md:flex" aria-label="Navegação principal">
         <a href="#essencia" class="py-2 transition-colors hover:text-champagne">A Essência</a><a href="#colecao" class="py-2 transition-colors hover:text-champagne">Coleção</a><a href="#sob-medida" class="py-2 transition-colors hover:text-champagne">O Ateliê</a><a href="#contato" class="py-2 transition-colors hover:text-champagne">Contato</a>
       </nav>
-      <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="hidden rounded-full border border-champagne/60 px-5 py-2.5 text-xs uppercase tracking-widest transition-all hover:bg-champagne hover:text-navy-deep md:block">Atendimento</a>
+     <div class="relative inline-block text-left" id="menu-atendimento-wrapper">
+  <button
+    type="button"
+    id="btn-atendimento"
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="inline-flex items-center gap-1.5 rounded-full border border-navy/25 bg-pearl-light px-4 py-2 text-xs font-medium uppercase tracking-wider text-navy transition hover:bg-navy hover:text-pearl-light"
+  >
+    <span>Atendimento</span>
+    <svg
+      id="seta-atendimento"
+      class="h-3.5 w-3.5 transition-transform duration-300"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <!-- Caixa suspensa com animação para baixo -->
+  <div
+    id="dropdown-atendimento"
+    class="pointer-events-none absolute right-0 z-50 mt-2 w-60 origin-top -translate-y-2 scale-95 opacity-0 rounded-2xl border border-navy/15 bg-pearl-light p-2 shadow-lg transition-all duration-300 ease-out"
+  >
+    <a
+      href="https://wa.me/5565999663668?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20Elisa%20Melo%20e%20gostaria%20de%20atendimento."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-navy transition hover:bg-navy hover:text-pearl-light"
+    >
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600/15 text-emerald-700">
+        <!-- Ícone WhatsApp -->
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+      </span>
+      <span>Atendimento via WhatsApp</span>
+    </a>
+
+    <a
+      href="https://www.instagram.com/@elisameloatelie/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-1 flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-navy transition hover:bg-navy hover:text-pearl-light"
+    >
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-pink-600/15 text-pink-700">
+        <!-- Ícone Instagram -->
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </span>
+      <span>Atendimento via Instagram</span>
+    </a>
+  </div>
+</div>
       <button id="mobile-menu-btn" type="button" class="rounded-lg p-2 text-pearl-light hover:text-champagne focus:outline-none focus:ring-2 focus:ring-champagne md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/><path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -378,5 +434,50 @@
       }
     });
   </script>
+  <script>
+  (function () {
+    const btnAtendimento = document.getElementById("btn-atendimento");
+    const dropdownAtendimento = document.getElementById("dropdown-atendimento");
+    const setaAtendimento = document.getElementById("seta-atendimento");
+    const wrapperAtendimento = document.getElementById("menu-atendimento-wrapper");
+
+    if (!btnAtendimento || !dropdownAtendimento) return;
+
+    let menuAberto = false;
+
+    function alternarMenuAtendimento(forcarEstado) {
+      menuAberto = typeof forcarEstado === "boolean" ? forcarEstado : !menuAberto;
+      btnAtendimento.setAttribute("aria-expanded", String(menuAberto));
+
+      if (menuAberto) {
+        dropdownAtendimento.classList.remove("pointer-events-none", "-translate-y-2", "scale-95", "opacity-0");
+        dropdownAtendimento.classList.add("pointer-events-auto", "translate-y-0", "scale-100", "opacity-100");
+        if (setaAtendimento) setaAtendimento.classList.add("rotate-180");
+      } else {
+        dropdownAtendimento.classList.add("pointer-events-none", "-translate-y-2", "scale-95", "opacity-0");
+        dropdownAtendimento.classList.remove("pointer-events-auto", "translate-y-0", "scale-100", "opacity-100");
+        if (setaAtendimento) setaAtendimento.classList.remove("rotate-180");
+      }
+    }
+
+    btnAtendimento.addEventListener("click", function (e) {
+      e.stopPropagation();
+      alternarMenuAtendimento();
+    });
+
+    // Fecha automaticamente ao clicar fora do menu ou pressionar Esc
+    document.addEventListener("click", function (e) {
+      if (menuAberto && wrapperAtendimento && !wrapperAtendimento.contains(e.target)) {
+        alternarMenuAtendimento(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menuAberto) {
+        alternarMenuAtendimento(false);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
