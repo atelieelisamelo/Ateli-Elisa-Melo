@@ -332,7 +332,8 @@
       };
       button.addEventListener('click', () => setMenuOpen(menu.classList.contains('hidden')));
 
-      const vitrineTrack = document.getElementById("vitrine-trilho"); if (vitrineTrack) { document.getElementById("vitrine-anterior").addEventListener("click", () => vitrineTrack.scrollBy({left:-vitrineTrack.clientWidth*.8,behavior:"smooth"})); document.getElementById("vitrine-proxima").addEventListener("click", () => vitrineTrack.scrollBy({left:vitrineTrack.clientWidth*.8,behavior:"smooth"})); }\n      const galleryButton = document.getElementById('btn-abrir-galeria');
+      const vitrineTrack = document.getElementById("vitrine-trilho"); if (vitrineTrack) { document.getElementById("vitrine-anterior").addEventListener("click", () => vitrineTrack.scrollBy({left:-vitrineTrack.clientWidth*.8,behavior:"smooth"})); document.getElementById("vitrine-proxima").addEventListener("click", () => vitrineTrack.scrollBy({left:vitrineTrack.clientWidth*.8,behavior:"smooth"})); }
+      const galleryButton = document.getElementById('btn-abrir-galeria');
       const galleryPanel = document.getElementById('painel-galeria');
       const galleryTrack = document.getElementById('trilho-galeria');
       if (galleryButton && galleryPanel && galleryTrack) {
