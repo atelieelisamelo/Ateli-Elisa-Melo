@@ -237,6 +237,23 @@
         const btnVerMais = document.getElementById("btn-ver-mais-vestidos");
         const btnPrev = document.getElementById("btn-carrossel-prev");
         const btnNext = document.getElementById("btn-carrossel-next");
+        // Permite avançar/voltar com gesto horizontal no celular, além dos botões.
+        let toqueInicialX = 0;
+        let toqueInicialY = 0;
+        carrosselContainer.addEventListener("touchstart", (event) => {
+          if (!event.changedTouches.length) return;
+          toqueInicialX = event.changedTouches[0].clientX;
+          toqueInicialY = event.changedTouches[0].clientY;
+        }, { passive: true });
+        carrosselContainer.addEventListener("touchend", (event) => {
+          if (!event.changedTouches.length) return;
+          const deltaX = event.changedTouches[0].clientX - toqueInicialX;
+          const deltaY = event.changedTouches[0].clientY - toqueInicialY;
+          // Ignora movimentos verticais e toques curtos; reconhece deslize lateral.
+          if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+          indiceAtual = Math.max(0, Math.min(vestidosAutorais.length - itensPorTela(), indiceAtual + (deltaX < 0 ? 1 : -1)));
+          renderizarCarrossel();
+        }, { passive: true });
 
         function itensPorTela() {
           if (window.innerWidth >= 1024) return 3;
