@@ -30,32 +30,20 @@
   <header class="fixed inset-x-0 top-0 z-50 border-b border-pearl/10 bg-navy/95 text-pearl-light backdrop-blur-md">
     <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <a href="#inicio" class="group flex flex-col items-center justify-center leading-none" aria-label="Início - Ateliê Elisa Melo"><span class="mb-0.5 font-serif text-[9px] tracking-[.32em] text-champagne">❧  ATELIÊ  ❧</span><span class="font-script text-[2rem] text-pearl-light transition-colors group-hover:text-champagne">Elisa Melo</span><span class="mt-0.5 text-[9px] tracking-[.32em] text-champagne">───── ❦ ─────</span></a>
-     <div class="relative inline-block text-left" id="menu-atendimento-wrapper">
-  <button
-    type="button"
-    id="btn-atendimento"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="inline-flex items-center gap-1.5 rounded-full border border-navy/25 bg-pearl-light px-4 py-2 text-xs font-medium uppercase tracking-wider text-navy transition hover:bg-navy hover:text-pearl-light"
-  >
-    <span>Atendimento</span>
-    <svg
-      id="seta-atendimento"
-      class="h-3.5 w-3.5 transition-transform duration-300"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      stroke-width="2"
-    >
-      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-    </svg>
-  </button>
-
-  <!-- Caixa suspensa com animação para baixo -->
-  <div
-    id="dropdown-atendimento"
-    class="pointer-events-none absolute right-0 z-50 mt-2 w-60 origin-top -translate-y-2 scale-95 opacity-0 rounded-2xl border border-navy/15 bg-pearl-light p-2 shadow-lg transition-all duration-300 ease-out"
-  >
+      <div class="relative flex items-center" id="menu-principal-wrapper">
+        <button id="mobile-menu-btn" type="button" class="rounded-lg p-2 text-pearl-light hover:text-champagne focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/><path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="rounded-lg p-2 text-pearl-light hover:text-champagne focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/><path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden absolute right-4 top-full z-50 mt-2 w-72 space-y-1 rounded-2xl border border-champagne/25 bg-navy-deep p-4 shadow-2xl sm:right-6 lg:right-[max(1.5rem,calc((100vw-72rem)/2))]" aria-label="Navegação móvel">
+      <a href="#essencia" class="block rounded-lg px-3 py-3 text-sm uppercase tracking-widest transition hover:bg-pearl/10 hover:text-champagne">Nossa história</a><a href="#colecao" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Coleção</a><a href="#instagram" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Instagram</a><a href="#colecao" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Criações</a><a href="#projetos-especiais" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Projetos Especiais</a><a href="#contato" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Contato</a>
+      <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Vim%20pelo%20site%20do%20Ateli%C3%AA." target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-full bg-champagne py-3 text-center text-xs font-medium uppercase tracking-widest text-navy-deep">Falar no WhatsApp</a>
+      <div class="my-2 border-t border-pearl/10 pt-2">
+        <p class="px-3 py-2 text-[10px] uppercase tracking-[.18em] text-champagne">Atendimento</p>
     <a
       href="https://wa.me/5565999663668?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20Elisa%20Melo%20e%20gostaria%20de%20atendimento."
       target="_blank"
@@ -85,15 +73,7 @@
       </span>
       <span>Atendimento via Instagram</span>
     </a>
-  </div>
-</div>
-      <button id="mobile-menu-btn" type="button" class="rounded-lg p-2 text-pearl-light hover:text-champagne focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/><path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <nav id="mobile-menu" class="hidden absolute right-4 top-full z-50 mt-2 w-72 space-y-1 rounded-2xl border border-champagne/25 bg-navy-deep p-4 shadow-2xl sm:right-6 lg:right-[max(1.5rem,calc((100vw-72rem)/2))]" aria-label="Navegação móvel">
-      <a href="#essencia" class="block rounded-lg px-3 py-3 text-sm uppercase tracking-widest transition hover:bg-pearl/10 hover:text-champagne">Nossa história</a><a href="#colecao" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Coleção</a><a href="#instagram" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Instagram</a><a href="#colecao" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Criações</a><a href="#projetos-especiais" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Projetos Especiais</a><a href="#contato" class="block border-b border-pearl/5 py-2 text-sm uppercase tracking-widest hover:text-champagne">Contato</a>
-      <a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Vim%20pelo%20site%20do%20Ateli%C3%AA." target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-full bg-champagne py-3 text-center text-xs font-medium uppercase tracking-widest text-navy-deep">Falar no WhatsApp</a>
+      </div>
     </nav>
   </header>
 
@@ -461,50 +441,6 @@
       }
     });
   </script>
-  <script>
-  (function () {
-    const btnAtendimento = document.getElementById("btn-atendimento");
-    const dropdownAtendimento = document.getElementById("dropdown-atendimento");
-    const setaAtendimento = document.getElementById("seta-atendimento");
-    const wrapperAtendimento = document.getElementById("menu-atendimento-wrapper");
 
-    if (!btnAtendimento || !dropdownAtendimento) return;
-
-    let menuAberto = false;
-
-    function alternarMenuAtendimento(forcarEstado) {
-      menuAberto = typeof forcarEstado === "boolean" ? forcarEstado : !menuAberto;
-      btnAtendimento.setAttribute("aria-expanded", String(menuAberto));
-
-      if (menuAberto) {
-        dropdownAtendimento.classList.remove("pointer-events-none", "-translate-y-2", "scale-95", "opacity-0");
-        dropdownAtendimento.classList.add("pointer-events-auto", "translate-y-0", "scale-100", "opacity-100");
-        if (setaAtendimento) setaAtendimento.classList.add("rotate-180");
-      } else {
-        dropdownAtendimento.classList.add("pointer-events-none", "-translate-y-2", "scale-95", "opacity-0");
-        dropdownAtendimento.classList.remove("pointer-events-auto", "translate-y-0", "scale-100", "opacity-100");
-        if (setaAtendimento) setaAtendimento.classList.remove("rotate-180");
-      }
-    }
-
-    btnAtendimento.addEventListener("click", function (e) {
-      e.stopPropagation();
-      alternarMenuAtendimento();
-    });
-
-    // Fecha automaticamente ao clicar fora do menu ou pressionar Esc
-    document.addEventListener("click", function (e) {
-      if (menuAberto && wrapperAtendimento && !wrapperAtendimento.contains(e.target)) {
-        alternarMenuAtendimento(false);
-      }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menuAberto) {
-        alternarMenuAtendimento(false);
-      }
-    });
-  })();
-</script>
 </body>
 </html>
