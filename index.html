@@ -25,6 +25,56 @@
     .fade-in-up.visible { opacity:1; transform:translateY(0); }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } .fade-in-up { opacity:1; transform:none; } }
   </style>
+
+  <!-- Refinamento editorial inspirado em ateliers de moda de luxo -->
+  <style>
+    :root { --atelier-ivory:#F8F5EF; --atelier-ink:#171B35; --atelier-champagne:#C8B894; }
+    html { scroll-padding-top:5.5rem; }
+    body { background:var(--atelier-ivory); letter-spacing:.012em; }
+    header { background:rgba(17,21,47,.96) !important; border-bottom-color:rgba(200,184,148,.18) !important; box-shadow:0 8px 28px rgba(9,13,32,.06); }
+    header .mx-auto { height:5.25rem; }
+    header a.group { gap:.1rem; }
+    header a.group > span:first-child { font-size:8px; letter-spacing:.38em; }
+    header a.group > span:nth-child(2) { font-family:'Cormorant Garamond',serif; font-size:2.15rem; font-weight:500; letter-spacing:.015em; }
+    header a.group > span:last-child { opacity:.65; }
+    #inicio { min-height:94svh; padding-top:7.5rem; padding-bottom:5rem; background:radial-gradient(ellipse at 50% 38%,#252B4B 0%,#171B37 48%,#0B1024 100%) !important; }
+    #inicio > div:first-child { inset:1.25rem; border-color:rgba(248,245,239,.11); border-radius:1.1rem; }
+    #inicio .fade-in-up { max-width:54rem; }
+    #inicio .mb-6.flex.flex-col.items-center > span:first-child,
+    #inicio .mb-6.flex.flex-col.items-center > span:last-child { display:none; }
+    #inicio .mb-6.flex.flex-col.items-center > span:nth-child(2) { font-size:.72rem; letter-spacing:.42em; color:#D2C3A3; }
+    #inicio h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(4rem,10vw,7rem); font-weight:500; line-height:.98; letter-spacing:.015em; }
+    #inicio .mb-8.px-2 { max-width:49rem; margin-left:auto; margin-right:auto; font-size:clamp(1.55rem,3.2vw,2.5rem); line-height:1.35; font-weight:400; color:#F4F0E8; }
+    #inicio .mb-8.h-px { width:2.8rem; margin-bottom:2rem; background:#C8B894; opacity:.7; }
+    #inicio a { border-radius:.35rem; padding:1rem 1.65rem; letter-spacing:.16em; font-size:.66rem; box-shadow:none; }
+    #inicio a:first-child { background:#F8F5EF; }
+    #inicio a:last-child { border-color:rgba(248,245,239,.32); }
+    section:not(#inicio) { scroll-margin-top:5.5rem; }
+    section:not(#inicio) h2, section:not(#inicio) h3 { letter-spacing:.005em; }
+    section:not(#inicio) .fade-in-up { transition-duration:.65s; }
+    #colecao { background:#F8F5EF !important; }
+    #colecao article, #colecao .rounded-2xl { border-radius:.8rem; box-shadow:0 10px 28px rgba(17,21,47,.055); }
+    #colecao img { transition:transform .65s cubic-bezier(.2,.65,.3,1), filter .4s ease; }
+    #colecao a, #colecao button { transition-duration:.25s; }
+    #galeria-atelie, #criacoes-forma, #projetos-especiais { border-color:rgba(17,21,47,.10); }
+    .bg-pearl-texture { background-color:#F8F5EF; background-image:radial-gradient(rgba(200,184,148,.09) 1px,transparent 0); background-size:36px 36px; }
+    .shadow-atelier { box-shadow:0 12px 30px -12px rgba(21,26,56,.13); }
+    .rounded-full { letter-spacing:.12em; }
+    footer { border-top-color:rgba(200,184,148,.2) !important; }
+    @media (min-width:768px) {
+      #inicio > div:first-child { inset:2rem; }
+      #inicio .mb-6.flex.flex-col.items-center { margin-bottom:2.5rem; }
+    }
+    @media (max-width:640px) {
+      #inicio { min-height:88svh; padding-top:6.5rem; }
+      #inicio > div:first-child { inset:.8rem; }
+      #inicio .mb-8.px-2 { margin-bottom:2rem; }
+      #inicio .flex.flex-col.items-center.justify-center.gap-4 a { max-width:18rem; }
+      header .mx-auto { height:4.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { #colecao img { transition:none; } }
+  </style>
+
 </head>
 <body class="bg-pearl-light text-ink font-sans antialiased selection:bg-navy selection:text-pearl-light">
   <header class="fixed inset-x-0 top-0 z-50 border-b border-pearl/10 bg-navy/95 text-pearl-light backdrop-blur-md">
