@@ -359,5 +359,19 @@
     });
   </script>
 
+
+    <script>
+      (() => {
+        const botao = document.getElementById('btn-abrir-galeria');
+        const galeria = document.getElementById('galeria-imagens');
+        if (!botao || !galeria) return;
+        botao.addEventListener('click', () => {
+          const aberta = !galeria.classList.contains('hidden');
+          galeria.classList.toggle('hidden');
+          botao.textContent = aberta ? 'Abrir galeria' : 'Fechar galeria';
+          botao.setAttribute('aria-expanded', String(!aberta));
+        });
+      })();
+    </script>
 </body>
 </html>
