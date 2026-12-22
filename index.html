@@ -501,52 +501,64 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
 </script>
 
 <script>
-/* Botão inferior "Ver toda a galeria": grade compacta na mesma página. */
+/* Botão inferior: alterna o carrossel por uma grade compacta, como em Criações que já ganharam forma. */
 (function(){
   function iniciarGradeCompletaAtelie(){
     const botao=document.getElementById('btn-ver-galeria-total');
     const grade=document.getElementById('grade-galeria-total');
     const trilho=document.getElementById('trilho-galeria');
     if(!botao||!grade||!trilho)return;
-    const cards=Array.from(trilho.querySelectorAll('.galeria-foto,.galeria-video'));
-    cards.forEach((card,n)=>{
-      const src=card.querySelector('img')?.getAttribute('src')||card.querySelector('video source')?.getAttribute('src')||card.dataset.src||'';
-      const legenda=card.dataset.alt||('Bastidores '+(n+1));
-      const tile=document.createElement('button');
-      tile.type='button';
-      tile.className='relative aspect-[4/3] min-w-0 overflow-hidden rounded-xl bg-pearl-dark shadow-sm';
-      tile.setAttribute('aria-label','Abrir '+legenda);
-      let media;
-      if(card.classList.contains('galeria-video')){
-        media=document.createElement('video');media.src=src;media.muted=true;media.playsInline=true;media.preload='metadata';
-      }else{
-        media=document.createElement('img');media.src=src;media.alt=legenda;media.loading='lazy';
-      }
-      media.className='h-full w-full object-cover';
-      tile.appendChild(media);
-      if(card.classList.contains('galeria-video')){
-        const play=document.createElement('span');play.textContent='▶';play.className='absolute inset-0 flex items-center justify-center bg-navy/20 text-white text-2xl';tile.appendChild(play);
-      }
-      tile.addEventListener('click',()=>{
-        const lista=Array.from(trilho.querySelectorAll('.galeria-foto,.galeria-video')).map(el=>({
-          src:el.querySelector('img')?.getAttribute('src')||el.querySelector('video source')?.getAttribute('src')||el.dataset.src||'',
-          alt:el.dataset.alt||'Bastidores do Ateliê',
-          label:el.dataset.alt||'Bastidores do Ateliê',
-          type:el.classList.contains('galeria-video')?'video':'image'
-        }));
-        if(typeof window.abrirModalGaleriaUniversal==='function')window.abrirModalGaleriaUniversal(lista,n);
+    let aberta=false;
+    function montarGrade(){
+      grade.replaceChildren();
+      Array.from(trilho.querySelectorAll('.galeria-foto,.galeria-video')).forEach((card,n)=>{
+        const src=card.querySelector('img')?.getAttribute('src')||
+          card.querySelector('video source')?.getAttribute('src')||
+          card.querySelector('video')?.getAttribute('src')||card.dataset.src||'';
+        const legenda=card.dataset.alt||('Bastidores '+(n+1));
+        const tile=document.createElement('div');
+        tile.className='group overflow-hidden rounded-xl border border-navy/10 bg-pearl-light shadow-sm';
+        const moldura=document.createElement('div');
+        moldura.className='aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70';
+        let media;
+        if(card.classList.contains('galeria-video')){
+          media=document.createElement('video');
+          media.src=src;media.muted=true;media.playsInline=true;media.preload='metadata';
+        }else{
+          media=document.createElement('img');
+          media.src=src;media.alt=legenda;media.loading='lazy';
+        }
+        media.className='h-full w-full object-cover';
+        moldura.appendChild(media);
+        tile.appendChild(moldura);
+        const titulo=document.createElement('span');
+        titulo.className='block p-3 text-center font-serif text-sm font-semibold text-navy';
+        titulo.textContent=legenda;
+        tile.appendChild(titulo);
+        grade.appendChild(tile);
       });
-      grade.appendChild(tile);
-    });
-    botao.addEventListener('click',()=>{
-      const aberta=botao.getAttribute('aria-expanded')==='true';
-      botao.setAttribute('aria-expanded',String(!aberta));
-      grade.classList.toggle('hidden',aberta);
-      grade.style.display=aberta?'none':'grid';
-      botao.textContent=aberta?'Ver toda a galeria':'Ocultar galeria';
+    }
+    botao.addEventListener('click',function(e){
+      e.preventDefault();
+      aberta=!aberta;
+      if(aberta){
+        if(!grade.children.length)montarGrade();
+        trilho.classList.add('hidden');
+        grade.classList.remove('hidden');
+        grade.style.display='grid';
+        botao.textContent='Voltar ao carrossel';
+        botao.setAttribute('aria-expanded','true');
+      }else{
+        grade.classList.add('hidden');
+        grade.style.display='none';
+        trilho.classList.remove('hidden');
+        botao.textContent='Ver toda a galeria';
+        botao.setAttribute('aria-expanded','false');
+      }
     });
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciarGradeCompletaAtelie);else iniciarGradeCompletaAtelie();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciarGradeCompletaAtelie);
+  else iniciarGradeCompletaAtelie();
 })();
 </script>
 </body>
