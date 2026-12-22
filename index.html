@@ -71,6 +71,21 @@
     @media (prefers-reduced-motion: reduce) { #colecao img { transition:none; } }
   </style>
 
+
+  <style>
+    #modal-galeria-foto{backdrop-filter:blur(8px);padding:clamp(10px,2.5vw,28px)}
+    #modal-galeria-midia{width:min(100%,1100px);height:min(68vh,780px);position:relative;touch-action:pan-y;overflow:hidden}
+    #modal-galeria-imagem{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;cursor:zoom-in;user-select:none;-webkit-user-drag:none;transition:transform .18s ease}
+    #modal-galeria-imagem.zoomed{cursor:grab;transition:none}
+    #modal-galeria-imagem.zoomed.dragging{cursor:grabbing}
+    #modal-galeria-video{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+    #modal-galeria-thumbs{display:flex;gap:8px;max-width:min(94vw,1100px);overflow-x:auto;padding:10px 2px 5px;scrollbar-width:thin;scrollbar-color:#C8B894 transparent}
+    #modal-galeria-thumbs button{width:58px;height:72px;flex:0 0 auto;border:1px solid rgba(248,245,239,.25);border-radius:7px;overflow:hidden;opacity:.62;position:relative}
+    #modal-galeria-thumbs button[aria-current=true]{opacity:1;border:2px solid #C8B894;box-shadow:0 0 0 1px #11152F}
+    #modal-galeria-thumbs img,#modal-galeria-thumbs video{width:100%;height:100%;object-fit:cover}
+    #modal-galeria-foto .lightbox-action{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:640px){#modal-galeria-midia{height:64vh;width:100%}#modal-galeria-thumbs button{width:48px;height:60px}#modal-galeria-foto .lightbox-action{font-size:9px;padding:8px 12px}#modal-galeria-anterior,#modal-galeria-proxima{top:36%;}}
+  </style>
 </head>
 <body class="bg-pearl-light text-ink font-sans antialiased selection:bg-navy selection:text-pearl-light">
   <header class="fixed inset-x-0 top-0 z-50 border-b border-pearl/10 bg-navy/95 text-pearl-light backdrop-blur-md">
@@ -154,11 +169,14 @@
     <button type="button" class="galeria-video group relative h-44 w-[78%] shrink-0 snap-start overflow-hidden rounded-xl bg-pearl-dark text-left sm:h-52 sm:w-[42%]" data-src="galeria-atelie/bastidoresvideo4).mp4" data-alt="Vídeo 04 · bastidores" aria-label="Ampliar Vídeo 04 · bastidores"><video muted playsinline preload="metadata" class="h-full w-full object-cover"><source src="galeria-atelie/bastidoresvideo4).mp4" type="video/mp4"></video><span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent px-3 pb-3 pt-8 text-[10px] uppercase tracking-wider text-pearl-light">Vídeo 04 · bastidores · toque para ampliar ▶</span></button>
   </div>
 </div>
-<div id="modal-galeria-foto" class="fixed inset-0 z-[80] hidden items-center justify-center bg-navy/85 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada da Galeria do Ateliê">
-  <button type="button" id="fechar-modal-galeria" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-pearl/30 text-2xl text-pearl-light hover:bg-pearl/10" aria-label="Fechar foto">×</button>
-  <button type="button" id="modal-galeria-anterior" class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-pearl/30 bg-navy/50 text-xl text-pearl-light sm:left-6 sm:h-12 sm:w-12" aria-label="Foto anterior">←</button>
-  <div id="modal-galeria-midia" class="flex max-h-[82vh] max-w-[min(82vw,900px)] items-center justify-center"><img id="modal-galeria-imagem" src="" alt="" class="hidden max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl"><video id="modal-galeria-video" controls playsinline class="hidden max-h-[82vh] max-w-full rounded-xl shadow-2xl"></video></div>
-  <button type="button" id="modal-galeria-proxima" class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-pearl/30 bg-navy/50 text-xl text-pearl-light sm:right-6 sm:h-12 sm:w-12" aria-label="Próxima foto">→</button>
+<div id="modal-galeria-foto" class="fixed inset-0 z-[80] hidden flex-col items-center justify-center bg-navy/95" role="dialog" aria-modal="true" aria-label="Visualização ampliada da galeria">
+  <button type="button" id="fechar-modal-galeria" class="absolute right-3 top-3 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-pearl/40 bg-navy/70 text-3xl text-pearl-light shadow-lg hover:bg-pearl/15 focus:outline-none focus:ring-2 focus:ring-champagne sm:right-5 sm:top-5" aria-label="Fechar galeria">×</button>
+  <div class="mb-2 mt-14 flex w-full max-w-[1100px] items-center justify-between px-3 text-xs text-pearl/70"><span id="modal-galeria-legenda" class="max-w-[75%] truncate font-serif text-base italic text-pearl-light sm:text-lg">Peça do Ateliê</span><span id="modal-galeria-contador" class="shrink-0 tabular-nums">1 / 1</span></div>
+  <div class="flex w-full items-center justify-center gap-1 sm:gap-3"><button type="button" id="modal-galeria-anterior" class="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pearl/30 bg-navy/60 text-xl text-pearl-light hover:bg-pearl/15 sm:h-12 sm:w-12" aria-label="Mídia anterior">←</button>
+  <div id="modal-galeria-midia" class="flex items-center justify-center"><img id="modal-galeria-imagem" src="" alt="" class="hidden rounded-xl shadow-2xl"><video id="modal-galeria-video" controls playsinline class="hidden rounded-xl shadow-2xl"></video></div>
+  <button type="button" id="modal-galeria-proxima" class="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pearl/30 bg-navy/60 text-xl text-pearl-light hover:bg-pearl/15 sm:h-12 sm:w-12" aria-label="Próxima mídia">→</button></div>
+  <div id="modal-galeria-thumbs" aria-label="Miniaturas da galeria"></div>
+  <div class="mt-2 flex flex-wrap items-center justify-center gap-2 px-2 pb-3"><button type="button" id="modal-galeria-zoom-out" class="lightbox-action border border-pearl/30 text-pearl-light" aria-label="Diminuir zoom">− Zoom</button><button type="button" id="modal-galeria-zoom-in" class="lightbox-action border border-pearl/30 text-pearl-light" aria-label="Ampliar imagem">＋ Zoom</button><button type="button" id="modal-galeria-zoom-reset" class="lightbox-action border border-pearl/30 text-pearl-light">Ajustar imagem</button><a id="modal-galeria-whatsapp" href="https://wa.me/5565999663668" target="_blank" rel="noopener noreferrer" class="lightbox-action bg-[#16865A] font-semibold text-white transition hover:bg-[#116B48]">Consultar esta peça no WhatsApp ↗</a></div>
 </div><div id="galeria-completa" class="mt-5 hidden grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div><p class="mt-3 text-center text-xs font-medium text-ink/65">@elisameloatelie</p></div></div></section><section id="colecao" class="scroll-mt-20 border-t border-navy/5 bg-pearl-texture px-4 py-20 sm:px-6 sm:py-28">
       <div class="mx-auto max-w-6xl">
         <div class="fade-in-up mx-auto mb-12 max-w-3xl text-center">
@@ -289,94 +307,27 @@ window.abrirModalVestido=function(src,legenda){const modal=document.getElementBy
 
 
     <script>
-      (() => {
-        const galeria = document.getElementById('galeria-imagens');
-        const trilho = document.getElementById('trilho-galeria');
-        if (!galeria || !trilho) return;
-        document.getElementById('galeria-anterior').addEventListener('click', () => trilho.scrollBy({left:-trilho.clientWidth*.75,behavior:'smooth'}));
-        document.getElementById('galeria-proxima').addEventListener('click', () => trilho.scrollBy({left:trilho.clientWidth*.75,behavior:'smooth'}));
-        const midias = Array.from(trilho.querySelectorAll('.galeria-foto, .galeria-video'));
-        const modal = document.getElementById('modal-galeria-foto');
-        const imagemModal = document.getElementById('modal-galeria-imagem');
-        const videoModal = document.getElementById('modal-galeria-video');
-        const galeriaCompleta = document.getElementById('galeria-completa');
-        const btnVerTudo = document.getElementById('btn-ver-toda-galeria');
-        let indice = 0;
-        let expandida = false;
-        function mostrarMidia(n) {
-          indice = (n + midias.length) % midias.length;
-          const midia = midias[indice];
-          const isVideo = midia.classList.contains('galeria-video');
-          videoModal.pause();
-          videoModal.removeAttribute('src');
-          videoModal.innerHTML = '';
-          if (isVideo) {
-            imagemModal.classList.add('hidden');
-            videoModal.classList.remove('hidden');
-            const source = document.createElement('source');
-            source.src = midia.dataset.src;
-            source.type = 'video/mp4';
-            videoModal.appendChild(source);
-            videoModal.load();
-          } else {
-            videoModal.classList.add('hidden');
-            imagemModal.classList.remove('hidden');
-            imagemModal.src = midia.dataset.src;
-            imagemModal.alt = midia.dataset.alt;
-          }
-        }
-        function abrirModal(n) {
-          mostrarMidia(n);
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-          document.body.style.overflow = 'hidden';
-        }
-        function fecharModal() {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          videoModal.pause();
-          videoModal.removeAttribute('src');
-          videoModal.innerHTML = '';
-          imagemModal.src = '';
-          document.body.style.overflow = '';
-        }
-        midias.forEach((midia, n) => midia.addEventListener('click', () => abrirModal(n)));
-        btnVerTudo.addEventListener('click', () => {
-          expandida = !expandida;
-          galeriaCompleta.classList.toggle('hidden', !expandida);
-          btnVerTudo.textContent = expandida ? 'Voltar à galeria' : 'Ver tudo';
-          if (expandida && !galeriaCompleta.children.length) {
-            midias.forEach((midia, n) => {
-              const card = document.createElement('button');
-              card.type = 'button';
-              card.className = 'relative aspect-[4/3] overflow-hidden rounded-xl bg-pearl-dark shadow-sm';
-              card.setAttribute('aria-label', 'Ampliar ' + midia.dataset.alt);
-              if (midia.classList.contains('galeria-video')) {
-                const video = document.createElement('video');
-                video.muted = true; video.playsInline = true; video.preload = 'metadata';
-                video.className = 'h-full w-full object-cover';
-                const source = document.createElement('source'); source.src = midia.dataset.src; source.type = 'video/mp4'; video.appendChild(source);
-                card.appendChild(video);
-                const play = document.createElement('span'); play.className = 'absolute inset-0 flex items-center justify-center bg-navy/20 text-4xl text-white'; play.textContent = '▶'; card.appendChild(play);
-              } else {
-                const img = document.createElement('img'); img.src = midia.dataset.src; img.alt = midia.dataset.alt; img.loading = 'lazy'; img.className = 'h-full w-full object-cover'; card.appendChild(img);
-              }
-              card.addEventListener('click', () => abrirModal(n));
-              galeriaCompleta.appendChild(card);
-            });
-          }
-        });
-        document.getElementById('modal-galeria-anterior').addEventListener('click', () => mostrarMidia(indice - 1));
-        document.getElementById('modal-galeria-proxima').addEventListener('click', () => mostrarMidia(indice + 1));
-        document.getElementById('fechar-modal-galeria').addEventListener('click', fecharModal);
-        modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
-        document.addEventListener('keydown', e => {
-          if (modal.classList.contains('hidden')) return;
-          if (e.key === 'Escape') fecharModal();
-          if (e.key === 'ArrowLeft') mostrarFoto(indice - 1);
-          if (e.key === 'ArrowRight') mostrarFoto(indice + 1);
-        });
-      })();
-    </script>
+(() => {
+ const rail=document.getElementById('trilho-galeria'), modal=document.getElementById('modal-galeria-foto'); if(!rail||!modal)return;
+ const img=document.getElementById('modal-galeria-imagem'),vid=document.getElementById('modal-galeria-video'),thumbs=document.getElementById('modal-galeria-thumbs'),count=document.getElementById('modal-galeria-contador'),caption=document.getElementById('modal-galeria-legenda'),wa=document.getElementById('modal-galeria-whatsapp');let items=[],idx=0,scale=1,tx=0,ty=0,startX=0,startY=0,lastX=0,lastY=0,pointers=new Map(),drag=false,oldOverflow='';
+ const resetZoom=()=>{scale=1;tx=ty=0;img.style.transform='translate(0px,0px) scale(1)';img.classList.remove('zoomed','dragging');};
+ const applyZoom=()=>{img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';img.classList.toggle('zoomed',scale>1);};
+ function zoom(delta){scale=Math.max(1,Math.min(4,scale+delta));if(scale===1)tx=ty=0;applyZoom();}
+ function buildThumbs(){thumbs.innerHTML='';items.forEach((it,n)=>{let b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Abrir mídia '+(n+1));if(it.type==='video'){let v=document.createElement('video');v.src=it.src;v.muted=true;v.preload='metadata';b.appendChild(v);let play=document.createElement('span');play.className='absolute inset-0 flex items-center justify-center bg-navy/20 text-white';play.textContent='▶';b.appendChild(play);}else{let im=document.createElement('img');im.src=it.src;im.alt=it.alt;b.appendChild(im);}b.addEventListener('click',()=>show(n));thumbs.appendChild(b);});}
+ function show(n){idx=(n+items.length)%items.length;let it=items[idx];vid.pause();vid.removeAttribute('src');vid.innerHTML='';resetZoom();if(it.type==='video'){img.classList.add('hidden');vid.classList.remove('hidden');vid.src=it.src;vid.load();}else{vid.classList.add('hidden');img.classList.remove('hidden');img.src=it.src;img.alt=it.alt;}
+ caption.textContent=it.label||it.alt||'Peça do Ateliê';count.textContent=(idx+1)+' / '+items.length;Array.from(thumbs.children).forEach((b,n)=>{b.setAttribute('aria-current',String(n===idx));if(n===idx)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});let msg='Olá Elisa! Tenho interesse nesta peça do Ateliê: '+(it.label||it.alt||'peça da galeria')+'. Gostaria de saber mais sobre disponibilidade, valores e encomenda.';wa.href='https://wa.me/5565999663668?text='+encodeURIComponent(msg);}
+ function open(list,n){items=list;idx=n;buildThumbs();show(n);modal.classList.remove('hidden');modal.classList.add('flex');oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';document.getElementById('fechar-modal-galeria').focus();}
+ function close(){modal.classList.add('hidden');modal.classList.remove('flex');vid.pause();vid.removeAttribute('src');img.src='';document.body.style.overflow=oldOverflow;resetZoom();}
+ function fromRail(){return Array.from(rail.querySelectorAll('.galeria-foto,.galeria-video')).map(el=>({src:el.dataset.src,alt:el.dataset.alt||'Bastidores do Ateliê',label:el.dataset.alt||'Bastidores do Ateliê',type:el.classList.contains('galeria-video')?'video':'image'}));}
+ fromRail().forEach((it,n)=>rail.querySelectorAll('.galeria-foto,.galeria-video')[n].addEventListener('click',()=>open(fromRail(),n)));
+ document.getElementById('galeria-anterior').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.75,behavior:'smooth'}));document.getElementById('galeria-proxima').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.75,behavior:'smooth'}));
+ const full=document.getElementById('galeria-completa'),allBtn=document.getElementById('btn-ver-toda-galeria');let expanded=false;allBtn.addEventListener('click',()=>{expanded=!expanded;full.classList.toggle('hidden',!expanded);allBtn.textContent=expanded?'Voltar à galeria':'Ver tudo';if(expanded&&!full.children.length){fromRail().forEach((it,n)=>{let b=document.createElement('button');b.type='button';b.className='relative aspect-[4/3] overflow-hidden rounded-xl bg-pearl-dark shadow-sm';if(it.type==='video'){let v=document.createElement('video');v.src=it.src;v.muted=true;v.preload='metadata';v.className='h-full w-full object-cover';b.appendChild(v);let p=document.createElement('span');p.className='absolute inset-0 flex items-center justify-center bg-navy/20 text-4xl text-white';p.textContent='▶';b.appendChild(p);}else{let im=document.createElement('img');im.src=it.src;im.alt=it.alt;im.loading='lazy';im.className='h-full w-full object-cover';b.appendChild(im);}b.addEventListener('click',()=>open(fromRail(),n));full.appendChild(b);});}});
+ // Per-piece galleries: each image carousel gets its own lightbox + contextual WhatsApp message.
+ document.querySelectorAll('#vitrine-trilho .vitrine-fotos').forEach(group=>{let photos=Array.from(group.querySelectorAll('img')).map(im=>({src:im.currentSrc||im.src,alt:im.alt,label:im.alt,type:'image'}));photos.forEach((it,n)=>{let im=group.querySelectorAll('img')[n];im.style.cursor='zoom-in';im.setAttribute('tabindex','0');im.setAttribute('role','button');im.setAttribute('aria-label','Ampliar '+it.alt);im.addEventListener('click',()=>open(photos,n));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(photos,n);}});});});
+ document.getElementById('modal-galeria-anterior').addEventListener('click',()=>show(idx-1));document.getElementById('modal-galeria-proxima').addEventListener('click',()=>show(idx+1));document.getElementById('fechar-modal-galeria').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.getElementById('modal-galeria-zoom-in').addEventListener('click',()=>zoom(.5));document.getElementById('modal-galeria-zoom-out').addEventListener('click',()=>zoom(-.5));document.getElementById('modal-galeria-zoom-reset').addEventListener('click',resetZoom);img.addEventListener('click',()=>zoom(scale===1?1:.5));img.addEventListener('wheel',e=>{if(!modal.classList.contains('hidden')){e.preventDefault();zoom(e.deltaY<0?.2:-.2);}}, {passive:false});
+ modal.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});startX=lastX=e.clientX;startY=lastY=e.clientY;drag=scale>1&&e.target===img;if(drag)img.classList.add('dragging');});modal.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;let p=pointers.get(e.pointerId);p.x=e.clientX;p.y=e.clientY;if(drag&&scale>1){tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;applyZoom();}});function pointerEnd(e){pointers.delete(e.pointerId);if(drag){drag=false;img.classList.remove('dragging');return;}let dx=e.clientX-startX,dy=e.clientY-startY;if(scale===1&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){show(idx+(dx<0?1:-1));}}modal.addEventListener('pointerup',pointerEnd);modal.addEventListener('pointercancel',pointerEnd);
+ document.addEventListener('keydown',e=>{if(modal.classList.contains('hidden'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);if(e.key==='+'||e.key==='=')zoom(.5);if(e.key==='-')zoom(-.5);});
+})();
+</script>
 </body>
 </html>
