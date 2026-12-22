@@ -408,7 +408,7 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
    tile.addEventListener('click',e=>{e.preventDefault();open(fromRail(),n);});
    full.appendChild(tile);
   });
- } allBtn.addEventListener('click',()=>{expanded=!expanded;if(expanded){renderFullGallery();rail.style.setProperty('display','none','important');full.classList.remove('hidden');full.style.setProperty('display','grid','important');full.style.visibility='visible';allBtn.textContent='Voltar ao carrossel';full.scrollIntoView({behavior:'smooth',block:'nearest'});}else{full.style.setProperty('display','none','important');full.classList.add('hidden');rail.style.removeProperty('display');rail.classList.remove('hidden');allBtn.textContent='Ver galeria';}}); // Per-piece galleries: each image carousel gets its own lightbox + contextual WhatsApp message.
+ } // Listener da grade movido para controlador isolado no fim do documento. // Per-piece galleries: each image carousel gets its own lightbox + contextual WhatsApp message.
  document.querySelectorAll('#vitrine-trilho .vitrine-fotos').forEach(group=>{
   const images=Array.from(group.querySelectorAll('img'));
   const photos=images.map(im=>({src:im.getAttribute('src')||im.src,alt:im.alt||'Peça da Vitrine',label:im.alt||'Peça da Vitrine',type:'image'}));
