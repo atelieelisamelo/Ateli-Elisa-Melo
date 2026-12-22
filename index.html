@@ -484,5 +484,34 @@ let vitrineModalItems=[],vitrineModalIndex=0,vitrineModalShowWhatsapp=true;funct
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciarGaleriaAtelie);
   else iniciarGaleriaAtelie();
 })();</script>
+
+<script>
+/* Todos os vídeos do site começam e permanecem sem áudio, inclusive os criados dinamicamente nas galerias. */
+(function(){
+  function silenciarVideos(raiz){
+    if(raiz.matches && raiz.matches('video')){
+      raiz.muted=true;
+      raiz.defaultMuted=true;
+      raiz.setAttribute('muted','');
+    }
+    if(raiz.querySelectorAll){
+      raiz.querySelectorAll('video').forEach(video=>{
+        video.muted=true;
+        video.defaultMuted=true;
+        video.setAttribute('muted','');
+      });
+    }
+  }
+  silenciarVideos(document);
+  new MutationObserver(mudancas=>{
+    mudancas.forEach(mudanca=>{
+      mudanca.addedNodes.forEach(no=>{
+        if(no.nodeType===1)silenciarVideos(no);
+      });
+    });
+  }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
