@@ -225,7 +225,7 @@
   <button type="button" id="modal-galeria-proxima" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy/90 text-2xl text-pearl-light shadow-md transition hover:bg-navy sm:h-12 sm:w-12" aria-label="Próxima mídia">→</button></div>
   <div id="modal-galeria-thumbs" aria-label="Miniaturas da galeria"></div>
   <div class="mt-3 flex flex-wrap items-center justify-center gap-2 px-1 pb-2"><button type="button" id="modal-galeria-zoom-out" class="lightbox-action border border-navy/20 text-navy transition hover:bg-navy hover:text-pearl-light" aria-label="Diminuir zoom">− Zoom</button><button type="button" id="modal-galeria-zoom-in" class="lightbox-action border border-navy/20 text-navy transition hover:bg-navy hover:text-pearl-light" aria-label="Ampliar imagem">＋ Zoom</button><button type="button" id="modal-galeria-zoom-reset" class="lightbox-action border border-pearl/30 text-pearl-light">Ajustar imagem</button><a id="modal-galeria-whatsapp" href="https://wa.me/5565999663668" target="_blank" rel="noopener noreferrer" class="lightbox-action bg-[#16865A] font-semibold text-white transition hover:bg-[#116B48]">Consultar esta peça no WhatsApp ↗</a></div>
-</div><div id="galeria-completa" class="mt-5 hidden grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div><p class="mt-3 text-center text-xs font-medium text-ink/65">@elisameloatelie</p></div></div></section><section id="colecao" class="scroll-mt-20 border-t border-navy/5 bg-pearl-texture px-4 py-20 sm:px-6 sm:py-28">
+</div><div id="galeria-completa" class="mt-5 hidden grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div><div class="mt-8 flex flex-col items-center"><button type="button" id="btn-ver-galeria-total" aria-expanded="false" aria-controls="grade-galeria-total" class="rounded-full border border-navy/25 px-6 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-navy transition hover:bg-navy hover:text-pearl-light">Ver toda a galeria</button><div id="grade-galeria-total" class="mt-5 hidden w-full grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Todas as imagens e vídeos dos bastidores"></div></div><p class="mt-3 text-center text-xs font-medium text-ink/65">@elisameloatelie</p></div></div></section><section id="colecao" class="scroll-mt-20 border-t border-navy/5 bg-pearl-texture px-4 py-20 sm:px-6 sm:py-28">
       <div class="mx-auto max-w-6xl">
         <div class="fade-in-up mx-auto mb-12 max-w-3xl text-center">
           <span class="mb-3 block text-xs font-medium uppercase tracking-[.25em] text-champagne-dark">Criações autorais • Elisa Melo</span>
@@ -433,7 +433,6 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
 </script>
 
 <script>
-<script>
 /* Galeria do Ateliê: grade abaixo do carrossel e visualizador individual. */
 (function(){
   function initGaleriaAtelie(){
@@ -501,5 +500,54 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
 })();
 </script>
 
+<script>
+/* Botão inferior "Ver toda a galeria": grade compacta na mesma página. */
+(function(){
+  function iniciarGradeCompletaAtelie(){
+    const botao=document.getElementById('btn-ver-galeria-total');
+    const grade=document.getElementById('grade-galeria-total');
+    const trilho=document.getElementById('trilho-galeria');
+    if(!botao||!grade||!trilho)return;
+    const cards=Array.from(trilho.querySelectorAll('.galeria-foto,.galeria-video'));
+    cards.forEach((card,n)=>{
+      const src=card.querySelector('img')?.getAttribute('src')||card.querySelector('video source')?.getAttribute('src')||card.dataset.src||'';
+      const legenda=card.dataset.alt||('Bastidores '+(n+1));
+      const tile=document.createElement('button');
+      tile.type='button';
+      tile.className='relative aspect-[4/3] min-w-0 overflow-hidden rounded-xl bg-pearl-dark shadow-sm';
+      tile.setAttribute('aria-label','Abrir '+legenda);
+      let media;
+      if(card.classList.contains('galeria-video')){
+        media=document.createElement('video');media.src=src;media.muted=true;media.playsInline=true;media.preload='metadata';
+      }else{
+        media=document.createElement('img');media.src=src;media.alt=legenda;media.loading='lazy';
+      }
+      media.className='h-full w-full object-cover';
+      tile.appendChild(media);
+      if(card.classList.contains('galeria-video')){
+        const play=document.createElement('span');play.textContent='▶';play.className='absolute inset-0 flex items-center justify-center bg-navy/20 text-white text-2xl';tile.appendChild(play);
+      }
+      tile.addEventListener('click',()=>{
+        const lista=Array.from(trilho.querySelectorAll('.galeria-foto,.galeria-video')).map(el=>({
+          src:el.querySelector('img')?.getAttribute('src')||el.querySelector('video source')?.getAttribute('src')||el.dataset.src||'',
+          alt:el.dataset.alt||'Bastidores do Ateliê',
+          label:el.dataset.alt||'Bastidores do Ateliê',
+          type:el.classList.contains('galeria-video')?'video':'image'
+        }));
+        if(typeof window.abrirModalGaleriaUniversal==='function')window.abrirModalGaleriaUniversal(lista,n);
+      });
+      grade.appendChild(tile);
+    });
+    botao.addEventListener('click',()=>{
+      const aberta=botao.getAttribute('aria-expanded')==='true';
+      botao.setAttribute('aria-expanded',String(!aberta));
+      grade.classList.toggle('hidden',aberta);
+      grade.style.display=aberta?'none':'grid';
+      botao.textContent=aberta?'Ver toda a galeria':'Ocultar galeria';
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciarGradeCompletaAtelie);else iniciarGradeCompletaAtelie();
+})();
+</script>
 </body>
 </html>
