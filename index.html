@@ -225,7 +225,7 @@
   <button type="button" id="modal-galeria-proxima" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy/90 text-2xl text-pearl-light shadow-md transition hover:bg-navy sm:h-12 sm:w-12" aria-label="Próxima mídia">→</button></div>
   <div id="modal-galeria-thumbs" aria-label="Miniaturas da galeria"></div>
   <div class="mt-3 flex flex-wrap items-center justify-center gap-2 px-1 pb-2"><button type="button" id="modal-galeria-zoom-out" class="lightbox-action border border-navy/20 text-navy transition hover:bg-navy hover:text-pearl-light" aria-label="Diminuir zoom">− Zoom</button><button type="button" id="modal-galeria-zoom-in" class="lightbox-action border border-navy/20 text-navy transition hover:bg-navy hover:text-pearl-light" aria-label="Ampliar imagem">＋ Zoom</button><button type="button" id="modal-galeria-zoom-reset" class="lightbox-action border border-pearl/30 text-pearl-light">Ajustar imagem</button><a id="modal-galeria-whatsapp" href="https://wa.me/5565999663668" target="_blank" rel="noopener noreferrer" class="lightbox-action bg-[#16865A] font-semibold text-white transition hover:bg-[#116B48]">Consultar esta peça no WhatsApp ↗</a></div>
-</div><div id="galeria-completa" class="mt-5 hidden grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div><div class="mt-8 flex flex-col items-center"><button type="button" id="btn-ver-galeria-total" aria-expanded="false" aria-controls="grade-galeria-total" class="rounded-full border border-navy/25 px-6 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-navy transition hover:bg-navy hover:text-pearl-light">Ver toda a galeria</button><div id="grade-galeria-total" class="mt-5 hidden w-full grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Todas as imagens e vídeos dos bastidores"></div></div><p class="mt-3 text-center text-xs font-medium text-ink/65">@elisameloatelie</p></div></div></section><section id="colecao" class="scroll-mt-20 border-t border-navy/5 bg-pearl-texture px-4 py-20 sm:px-6 sm:py-28">
+</div><div id="galeria-completa" class="mt-5 hidden grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div><div class="mt-8 flex flex-col items-center"><button type="button" id="btn-ver-galeria-total" aria-expanded="false" aria-controls="grade-galeria-total" class="rounded-full border border-navy/25 px-6 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-navy transition hover:bg-navy hover:text-pearl-light">Ver toda a galeria</button><div id="grade-galeria-total" class="mx-auto mt-5 hidden w-full max-w-4xl grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Todas as imagens e vídeos dos bastidores"></div></div><p class="mt-3 text-center text-xs font-medium text-ink/65">@elisameloatelie</p></div></div></section><section id="colecao" class="scroll-mt-20 border-t border-navy/5 bg-pearl-texture px-4 py-20 sm:px-6 sm:py-28">
       <div class="mx-auto max-w-6xl">
         <div class="fade-in-up mx-auto mb-12 max-w-3xl text-center">
           <span class="mb-3 block text-xs font-medium uppercase tracking-[.25em] text-champagne-dark">Criações autorais • Elisa Melo</span>
@@ -517,9 +517,9 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
           card.querySelector('video')?.getAttribute('src')||card.dataset.src||'';
         const legenda=card.dataset.alt||('Bastidores '+(n+1));
         const tile=document.createElement('div');
-        tile.className='group overflow-hidden rounded-xl border border-navy/10 bg-pearl-light shadow-sm';
+        tile.className='group mx-auto w-full max-w-[190px] overflow-hidden rounded-lg border border-navy/10 bg-pearl-light shadow-sm';
         const moldura=document.createElement('div');
-        moldura.className='aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70';
+        moldura.className='aspect-[4/3] w-full overflow-hidden bg-pearl-dark/70';
         let media;
         if(card.classList.contains('galeria-video')){
           media=document.createElement('video');
@@ -532,7 +532,7 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
         moldura.appendChild(media);
         tile.appendChild(moldura);
         const titulo=document.createElement('span');
-        titulo.className='block p-3 text-center font-serif text-sm font-semibold text-navy';
+        titulo.className='block truncate px-2 py-2 text-center font-serif text-xs font-semibold text-navy';
         titulo.textContent=legenda;
         tile.appendChild(titulo);
         grade.appendChild(tile);
