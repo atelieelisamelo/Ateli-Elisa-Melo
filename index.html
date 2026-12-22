@@ -73,7 +73,11 @@
 
 
   <style>
-    #modal-galeria-foto{backdrop-filter:blur(8px);padding:clamp(10px,2.5vw,28px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;justify-content:flex-start;min-height:100dvh;max-height:100dvh;box-sizing:border-box}\n    #modal-galeria-foto > *{flex-shrink:0}\n    #fechar-modal-galeria{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));}\n    #modal-galeria-midia{margin-inline:auto}\n    @media(max-height:700px){#modal-galeria-midia{height:52vh}#modal-galeria-foto > div:first-of-type{margin-top:3.5rem}}
+    #modal-galeria-foto{backdrop-filter:blur(8px);padding:clamp(10px,2.5vw,28px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;justify-content:flex-start;min-height:100dvh;max-height:100dvh;box-sizing:border-box}
+    #modal-galeria-foto > *{flex-shrink:0}
+    #fechar-modal-galeria{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));}
+    #modal-galeria-midia{margin-inline:auto}
+    @media(max-height:700px){#modal-galeria-midia{height:52vh}#modal-galeria-foto > div:first-of-type{margin-top:3.5rem}}
     #modal-galeria-midia{width:min(100%,1100px);height:min(68vh,780px);position:relative;touch-action:pan-y;overflow:hidden}
     #modal-galeria-imagem{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;cursor:zoom-in;user-select:none;-webkit-user-drag:none;transition:transform .18s ease}
     #modal-galeria-imagem.zoomed{cursor:grab;transition:none}
@@ -90,7 +94,21 @@
     #modal-vestido-mini-galeria img{width:100%;height:100%;object-fit:cover;object-position:top}
     @media(max-width:640px){#modal-vestido-mini-galeria button{width:46px;height:58px}}
   </style>
-\n  <style>\n    /* Visualizador dos bastidores alinhado ao lightbox da Vitrine e das Criações */\n    #modal-galeria-foto{backdrop-filter:blur(4px);overflow:hidden;overscroll-behavior:contain;touch-action:pan-y}\n    #modal-galeria-foto>div{box-sizing:border-box}\n    #modal-galeria-midia{width:100%;height:auto;min-height:0;max-height:68dvh;position:relative;touch-action:pan-y;overflow:hidden}\n    #modal-galeria-imagem,#modal-galeria-video{max-height:68dvh;max-width:calc(100% - 6rem);width:auto;height:auto;object-fit:contain}\n    #modal-galeria-thumbs{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:10px 2px 5px;scrollbar-width:thin;scrollbar-color:#C8B894 transparent}\n    #modal-galeria-thumbs button{width:54px;height:68px;flex:0 0 auto;border:1px solid rgba(17,21,47,.18);border-radius:8px;overflow:hidden;opacity:.65;position:relative;transition:opacity .2s,border-color .2s,box-shadow .2s}\n    #modal-galeria-thumbs button[aria-current=true]{opacity:1;border:2px solid #C8B894;box-shadow:0 0 0 1px #11152F}\n    #modal-galeria-thumbs img,#modal-galeria-thumbs video{width:100%;height:100%;object-fit:cover}\n    #modal-galeria-foto .lightbox-action{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}\n    @media(max-width:640px){#modal-galeria-midia{width:100%;max-height:64dvh}#modal-galeria-imagem,#modal-galeria-video{max-height:64dvh;max-width:calc(100% - 5rem)}#modal-galeria-thumbs button{width:46px;height:58px}#modal-galeria-foto .lightbox-action{font-size:9px;padding:8px 12px}}\n  </style>\n</head>
+
+  <style>
+    /* Visualizador dos bastidores alinhado ao lightbox da Vitrine e das Criações */
+    #modal-galeria-foto{backdrop-filter:blur(4px);overflow:hidden;overscroll-behavior:contain;touch-action:pan-y}
+    #modal-galeria-foto>div{box-sizing:border-box}
+    #modal-galeria-midia{width:100%;height:auto;min-height:0;max-height:68dvh;position:relative;touch-action:pan-y;overflow:hidden}
+    #modal-galeria-imagem,#modal-galeria-video{max-height:68dvh;max-width:calc(100% - 6rem);width:auto;height:auto;object-fit:contain}
+    #modal-galeria-thumbs{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:10px 2px 5px;scrollbar-width:thin;scrollbar-color:#C8B894 transparent}
+    #modal-galeria-thumbs button{width:54px;height:68px;flex:0 0 auto;border:1px solid rgba(17,21,47,.18);border-radius:8px;overflow:hidden;opacity:.65;position:relative;transition:opacity .2s,border-color .2s,box-shadow .2s}
+    #modal-galeria-thumbs button[aria-current=true]{opacity:1;border:2px solid #C8B894;box-shadow:0 0 0 1px #11152F}
+    #modal-galeria-thumbs img,#modal-galeria-thumbs video{width:100%;height:100%;object-fit:cover}
+    #modal-galeria-foto .lightbox-action{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:640px){#modal-galeria-midia{width:100%;max-height:64dvh}#modal-galeria-imagem,#modal-galeria-video{max-height:64dvh;max-width:calc(100% - 5rem)}#modal-galeria-thumbs button{width:46px;height:58px}#modal-galeria-foto .lightbox-action{font-size:9px;padding:8px 12px}}
+  </style>
+</head>
 <body class="bg-pearl-light text-ink font-sans antialiased selection:bg-navy selection:text-pearl-light">
   <header class="fixed inset-x-0 top-0 z-50 border-b border-pearl/10 bg-navy/95 text-pearl-light backdrop-blur-md">
     <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -175,7 +193,9 @@
 </div>
 <div id="modal-galeria-foto" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 p-3 sm:p-4" style="touch-action:pan-y" role="dialog" aria-modal="true" aria-label="Visualização ampliada da galeria">
   
-  <div class="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-pearl-light p-3 shadow-xl sm:p-5">\n  <button type="button" id="fechar-modal-galeria" class="absolute right-3 top-3 z-20 rounded-full bg-navy/85 px-3 py-2 text-sm font-medium text-pearl-light hover:bg-navy" aria-label="Fechar galeria">✕ Fechar</button>\n  <div class="mb-2 mt-10 flex w-full items-center justify-between px-2 text-xs text-ink/60"><span id="modal-galeria-legenda" class="max-w-[75%] truncate font-serif text-base italic text-navy sm:text-lg">Peça do Ateliê</span><span id="modal-galeria-contador" class="shrink-0 tabular-nums text-ink/60">1 / 1</span></div>
+  <div class="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-pearl-light p-3 shadow-xl sm:p-5">
+  <button type="button" id="fechar-modal-galeria" class="absolute right-3 top-3 z-20 rounded-full bg-navy/85 px-3 py-2 text-sm font-medium text-pearl-light hover:bg-navy" aria-label="Fechar galeria">✕ Fechar</button>
+  <div class="mb-2 mt-10 flex w-full items-center justify-between px-2 text-xs text-ink/60"><span id="modal-galeria-legenda" class="max-w-[75%] truncate font-serif text-base italic text-navy sm:text-lg">Peça do Ateliê</span><span id="modal-galeria-contador" class="shrink-0 tabular-nums text-ink/60">1 / 1</span></div>
   <div class="flex w-full items-center justify-center gap-1 sm:gap-3"><button type="button" id="modal-galeria-anterior" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy/90 text-2xl text-pearl-light shadow-md transition hover:bg-navy sm:h-12 sm:w-12" aria-label="Mídia anterior">←</button>
   <div id="modal-galeria-midia" class="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden px-1"><img id="modal-galeria-imagem" src="" alt="" class="hidden max-h-[68dvh] min-w-0 max-w-[calc(100%-6rem)] rounded-xl bg-pearl-dark/40 object-contain"><video id="modal-galeria-video" controls playsinline class="hidden max-h-[68dvh] min-w-0 max-w-[calc(100%-6rem)] rounded-xl bg-pearl-dark/40 object-contain"></video></div>
   <button type="button" id="modal-galeria-proxima" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy/90 text-2xl text-pearl-light shadow-md transition hover:bg-navy sm:h-12 sm:w-12" aria-label="Próxima mídia">→</button></div>
