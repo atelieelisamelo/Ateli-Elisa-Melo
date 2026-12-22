@@ -120,13 +120,14 @@
   </style>
 
   <style>
-    /* Bastidores: uma imagem de chamada; o lightbox abre a galeria completa com miniaturas e navegação. */
-    #trilho-galeria{overflow:hidden!important;scrollbar-width:none!important}
-    #trilho-galeria::-webkit-scrollbar{display:none}
-    #trilho-galeria>.galeria-foto:not(:first-child),#trilho-galeria>.galeria-video{display:none!important}
-    #trilho-galeria>.galeria-foto:first-child{width:100%;height:clamp(230px,38vw,420px);cursor:pointer}
-    #trilho-galeria>.galeria-foto:first-child img{object-position:center 40%}
-    #trilho-galeria>.galeria-foto:first-child span{font-size:11px;padding:1.25rem 1rem 1rem}
+    /* Bastidores em carrossel, no padrão visual da Vitrine e das Criações. */
+    #trilho-galeria{display:flex!important;gap:12px;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;scrollbar-width:thin}
+    #trilho-galeria::-webkit-scrollbar{display:block;height:5px}
+    #trilho-galeria>.galeria-foto,#trilho-galeria>.galeria-video{display:block!important;width:78%;height:clamp(230px,38vw,420px);flex:0 0 78%;scroll-snap-align:start;cursor:pointer}
+    #trilho-galeria>.galeria-foto img,#trilho-galeria>.galeria-video video{width:100%;height:100%;object-fit:cover}
+    #trilho-galeria>.galeria-foto img{object-position:center 40%}
+    #trilho-galeria>.galeria-foto span,#trilho-galeria>.galeria-video span{font-size:11px;padding:1.25rem 1rem 1rem}
+    @media(min-width:640px){#trilho-galeria>.galeria-foto,#trilho-galeria>.galeria-video{width:42%;flex-basis:42%}}
   </style>
 </head>
 <body class="bg-pearl-light text-ink font-sans antialiased selection:bg-navy selection:text-pearl-light">
