@@ -116,6 +116,10 @@
     #modal-galeria-foto #modal-galeria-midia{isolation:isolate;background:#f8f4eb}
     #modal-galeria-foto #modal-galeria-imagem,#modal-galeria-foto #modal-galeria-video{position:relative;z-index:2;max-height:68dvh;max-width:calc(100% - 6rem);object-fit:contain;background:#f8f4eb}
     #galeria-completa:not(.hidden){display:grid!important}
+    /* A regra do trilho usa !important; estas regras garantem a alternância real entre carrossel e grade. */
+    #trilho-galeria.hidden{display:none!important}
+    #grade-galeria-atelie.hidden{display:none!important}
+    #grade-galeria-atelie:not(.hidden){display:grid!important}
     @media(max-width:640px){#modal-galeria-foto>div{max-height:94dvh}#modal-galeria-foto #modal-galeria-imagem,#modal-galeria-foto #modal-galeria-video{max-height:62dvh;max-width:calc(100% - 5rem)}}
   </style>
 
