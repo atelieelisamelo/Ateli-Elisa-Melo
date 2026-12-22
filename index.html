@@ -403,39 +403,45 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
 <script>
 
 <script>
-/* Galeria do Ateliê: alterna entre carrossel e grade, no mesmo padrão de Criações Autorais. */
+/* Galeria do Ateliê: grade com todos os arquivos existentes na pasta galeria-atelie. */
 (function(){
   function iniciarGaleriaAtelie(){
     const trilho=document.getElementById('trilho-galeria');
     const grade=document.getElementById('grade-galeria-atelie');
     const botao=document.getElementById('btn-ver-toda-galeria');
     if(!trilho||!grade||!botao)return;
+    const midias=[
+      {tipo:'imagem',src:'galeria-atelie/bastidoresfoto1%20(1).jpeg',legenda:'Foto 01'},
+      {tipo:'imagem',src:'galeria-atelie/bastidoresfoto3.jpeg',legenda:'Foto 02'},
+      {tipo:'imagem',src:'galeria-atelie/bastidoresfoto4.jpeg',legenda:'Foto 03'},
+      {tipo:'video',src:'galeria-atelie/bastidoresvideo1%20(1).mp4',legenda:'Vídeo 01 · bastidores'},
+      {tipo:'video',src:'galeria-atelie/bastidoresvideo2%20(2).mp4',legenda:'Vídeo 02 · bastidores'},
+      {tipo:'video',src:'galeria-atelie/bastidoresvideo3.mp4',legenda:'Vídeo 03 · bastidores'},
+      {tipo:'video',src:'galeria-atelie/bastidoresvideo4).mp4',legenda:'Vídeo 04 · bastidores'}
+    ];
     let aberta=false;
     function montarGrade(){
       grade.replaceChildren();
-      trilho.querySelectorAll('.galeria-foto,.galeria-video').forEach((card,n)=>{
-        const src=card.querySelector('img')?.getAttribute('src')||
-          card.querySelector('video source')?.getAttribute('src')||
-          card.querySelector('video')?.getAttribute('src')||card.dataset.src||'';
-        const legenda=card.dataset.alt||('Bastidores '+String(n+1).padStart(2,'0'));
+      midias.forEach(item=>{
         const tile=document.createElement('div');
         tile.className='group overflow-hidden rounded-xl border border-navy/10 bg-pearl-light text-left shadow-sm';
         const moldura=document.createElement('span');
         moldura.className='block aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70';
-        let midia;
-        if(card.classList.contains('galeria-video')){
-          midia=document.createElement('video');
-          midia.src=src;midia.muted=true;midia.playsInline=true;midia.preload='metadata';
+        let media;
+        if(item.tipo==='video'){
+          media=document.createElement('video');
+          media.src=item.src;media.muted=true;media.playsInline=true;media.preload='metadata';
+          media.setAttribute('aria-label',item.legenda);
         }else{
-          midia=document.createElement('img');
-          midia.src=src;midia.alt=legenda;midia.loading='lazy';
+          media=document.createElement('img');
+          media.src=item.src;media.alt=item.legenda;media.loading='lazy';
         }
-        midia.className='h-full w-full object-cover object-top';
-        moldura.appendChild(midia);
+        media.className='h-full w-full object-cover object-top';
+        moldura.appendChild(media);
         tile.appendChild(moldura);
         const titulo=document.createElement('span');
         titulo.className='block p-3 text-center font-serif text-base font-semibold text-navy';
-        titulo.textContent=legenda;
+        titulo.textContent=item.legenda;
         tile.appendChild(titulo);
         grade.appendChild(tile);
       });
@@ -443,7 +449,7 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
     botao.addEventListener('click',()=>{
       aberta=!aberta;
       if(aberta){
-        if(!grade.children.length)montarGrade();
+        montarGrade();
         trilho.classList.add('hidden');
         grade.classList.remove('hidden');
         botao.textContent='Voltar ao carrossel';
