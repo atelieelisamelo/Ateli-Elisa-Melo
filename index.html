@@ -402,7 +402,7 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
 </script>
 
 <script>
-/* Galeria do Ateliê: grade com todos os arquivos existentes na pasta galeria-atelie. */
+/* Galeria do Ateliê: grade e abertura no visualizador universal para fotos e vídeos. */
 (function(){
   function iniciarGaleriaAtelie(){
     const trilho=document.getElementById('trilho-galeria');
@@ -418,12 +418,31 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
       {tipo:'video',src:'galeria-atelie/bastidoresvideo3.mp4',legenda:'Vídeo 03 · bastidores'},
       {tipo:'video',src:'galeria-atelie/bastidoresvideo4).mp4',legenda:'Vídeo 04 · bastidores'}
     ];
+    const listaGrade=midias.map(item=>({src:item.src,type:item.tipo==='video'?'video':'image',alt:item.legenda,label:item.legenda}));
+    const listaCarrossel=Array.from(trilho.children).map(card=>({
+      src:card.dataset.src||'',
+      type:card.classList.contains('galeria-video')?'video':'image',
+      alt:card.dataset.alt||'Bastidores do Ateliê',
+      label:card.querySelector('span')?.textContent?.trim()||card.dataset.alt||'Bastidores do Ateliê'
+    })).filter(item=>item.src);
     let aberta=false;
+    function abrirMidia(lista,n){
+      if(typeof window.abrirModalGaleriaUniversal==='function')window.abrirModalGaleriaUniversal(lista,n);
+    }
+    trilho.addEventListener('click',e=>{
+      const card=e.target.closest('.galeria-foto,.galeria-video');
+      if(!card||!trilho.contains(card))return;
+      const n=Array.from(trilho.children).indexOf(card);
+      if(n<0)return;
+      e.preventDefault();e.stopPropagation();abrirMidia(listaCarrossel,n);
+    });
     function montarGrade(){
       grade.replaceChildren();
-      midias.forEach(item=>{
-        const tile=document.createElement('div');
+      midias.forEach((item,n)=>{
+        const tile=document.createElement('button');
+        tile.type='button';
         tile.className='group overflow-hidden rounded-xl border border-navy/10 bg-pearl-light text-left shadow-sm';
+        tile.setAttribute('aria-label','Ampliar '+item.legenda);
         const moldura=document.createElement('span');
         moldura.className='block aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70';
         let media;
@@ -442,6 +461,7 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
         titulo.className='block p-3 text-center font-serif text-base font-semibold text-navy';
         titulo.textContent=item.legenda;
         tile.appendChild(titulo);
+        tile.addEventListener('click',()=>abrirMidia(listaGrade,n));
         grade.appendChild(tile);
       });
     }
@@ -463,7 +483,6 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciarGaleriaAtelie);
   else iniciarGaleriaAtelie();
-})();
-</script>
+})();</script>
 </body>
 </html>
