@@ -380,8 +380,34 @@ let vitrineModalItems=[],vitrineModalIndex=0;function montarMiniGaleriaVitrine()
  fromRail().forEach((it,n)=>rail.querySelectorAll('.galeria-foto,.galeria-video')[n].addEventListener('click',()=>open(fromRail(),n)));
  const galAnterior=document.getElementById('galeria-anterior'),galProxima=document.getElementById('galeria-proxima');if(galAnterior)galAnterior.addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.75,behavior:'smooth'}));if(galProxima)galProxima.addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.75,behavior:'smooth'}));
  const full=document.getElementById('galeria-completa'),allBtn=document.getElementById('btn-ver-toda-galeria');let expanded=false;
- function renderFullGallery(){full.replaceChildren();const cards=Array.from(rail.querySelectorAll('.galeria-foto,.galeria-video'));cards.forEach((card,n)=>{const item=card.cloneNode(true);item.removeAttribute('style');item.className='relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-xl bg-pearl-dark shadow-sm';item.setAttribute('aria-label','Abrir '+(card.dataset.alt||'mídia dos bastidores'));item.querySelectorAll('img,video').forEach(media=>{media.className='h-full w-full object-cover';media.style.width='100%';media.style.height='100%';media.style.objectFit='cover';if(media.tagName==='VIDEO'){media.muted=true;media.playsInline=true;media.preload='metadata';}});item.querySelectorAll('span').forEach(span=>{span.className='absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/70 to-transparent px-3 pb-3 pt-8 text-left text-[10px] uppercase tracking-wider text-pearl-light';});item.addEventListener('click',e=>{e.preventDefault();open(fromRail(),n);});full.appendChild(item);});}
- allBtn.addEventListener('click',()=>{expanded=!expanded;if(expanded){renderFullGallery();rail.style.setProperty('display','none','important');full.classList.remove('hidden');full.style.setProperty('display','grid','important');full.style.visibility='visible';allBtn.textContent='Voltar ao carrossel';full.scrollIntoView({behavior:'smooth',block:'nearest'});}else{full.style.setProperty('display','none','important');full.classList.add('hidden');rail.style.removeProperty('display');rail.classList.remove('hidden');allBtn.textContent='Ver galeria';}}); // Per-piece galleries: each image carousel gets its own lightbox + contextual WhatsApp message.
+ function renderFullGallery(){
+  full.replaceChildren();
+  const cards=Array.from(rail.querySelectorAll('.galeria-foto,.galeria-video'));
+  cards.forEach((card,n)=>{
+   const src=card.dataset.src;
+   const label=card.dataset.alt||'Mídia dos bastidores';
+   const tile=document.createElement('button');
+   tile.type='button';
+   tile.className='relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-xl bg-pearl-dark shadow-sm cursor-pointer';
+   tile.setAttribute('aria-label','Abrir '+label);
+   if(card.classList.contains('galeria-video')){
+    const media=document.createElement('video');
+    media.src=src;media.muted=true;media.playsInline=true;media.preload='metadata';
+    media.className='h-full w-full object-cover';tile.appendChild(media);
+    const play=document.createElement('span');play.textContent='▶';play.className='absolute inset-0 flex items-center justify-center bg-navy/20 text-white text-3xl';tile.appendChild(play);
+   }else{
+    const media=document.createElement('img');
+    media.src=src;media.alt=label;media.loading='lazy';
+    media.className='h-full w-full object-cover';tile.appendChild(media);
+   }
+   const overlay=document.createElement('span');
+   overlay.textContent=label;
+   overlay.className='absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/75 to-transparent px-3 pb-3 pt-8 text-left text-[10px] uppercase tracking-wider text-pearl-light';
+   tile.appendChild(overlay);
+   tile.addEventListener('click',e=>{e.preventDefault();open(fromRail(),n);});
+   full.appendChild(tile);
+  });
+ } allBtn.addEventListener('click',()=>{expanded=!expanded;if(expanded){renderFullGallery();rail.style.setProperty('display','none','important');full.classList.remove('hidden');full.style.setProperty('display','grid','important');full.style.visibility='visible';allBtn.textContent='Voltar ao carrossel';full.scrollIntoView({behavior:'smooth',block:'nearest'});}else{full.style.setProperty('display','none','important');full.classList.add('hidden');rail.style.removeProperty('display');rail.classList.remove('hidden');allBtn.textContent='Ver galeria';}}); // Per-piece galleries: each image carousel gets its own lightbox + contextual WhatsApp message.
  document.querySelectorAll('#vitrine-trilho .vitrine-fotos').forEach(group=>{
   const images=Array.from(group.querySelectorAll('img'));
   const photos=images.map(im=>({src:im.getAttribute('src')||im.src,alt:im.alt||'Peça da Vitrine',label:im.alt||'Peça da Vitrine',type:'image'}));
