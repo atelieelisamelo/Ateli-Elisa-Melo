@@ -194,32 +194,20 @@
               <div class="vitrine-fotos flex snap-x snap-mandatory gap-3 overflow-x-auto bg-pearl-dark/60 p-3" style="scrollbar-width:thin"><div class="flex aspect-[3/4] w-full shrink-0 snap-start items-center justify-center rounded-xl border border-dashed border-navy/25 bg-pearl-dark/40"><div class="text-center text-navy/50"><span class="text-2xl">＋</span><p class="mt-2 font-serif italic">Foto 01</p><p class="text-[9px] uppercase tracking-wider">Adicionar imagem</p></div></div><div class="flex aspect-[3/4] w-full shrink-0 snap-start items-center justify-center rounded-xl border border-dashed border-navy/25 bg-pearl-dark/40"><div class="text-center text-navy/50"><span class="text-2xl">＋</span><p class="mt-2 font-serif italic">Foto 02</p><p class="text-[9px] uppercase tracking-wider">Adicionar imagem</p></div></div><div class="flex aspect-[3/4] w-full shrink-0 snap-start items-center justify-center rounded-xl border border-dashed border-navy/25 bg-pearl-dark/40"><div class="text-center text-navy/50"><span class="text-2xl">＋</span><p class="mt-2 font-serif italic">Foto 03</p><p class="text-[9px] uppercase tracking-wider">Adicionar imagem</p></div></div></div>
               <div class="flex flex-1 flex-col justify-between p-6 sm:p-7"><div><h4 class="mb-2 font-serif text-2xl font-semibold text-navy">Nova peça 06</h4><p class="mb-4 text-sm font-light leading-relaxed text-ink/75">Em breve, uma nova criação autoral do Ateliê.</p></div><div class="border-t border-navy/10 pt-4"><p class="text-xs uppercase tracking-widest text-ink/60">Consulte novidades</p><a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Tenho%20interesse%20na%20Cole%C3%A7%C3%A3o%20Brisa%20do%20Cerrado." target="_blank" rel="noopener noreferrer" class="mt-4 block w-full rounded-xl bg-navy px-4 py-3 text-center text-xs font-medium uppercase tracking-widest text-pearl-light transition-colors hover:bg-navy-light">Consultar novidades</a></div></div>
             </article></div></div><article id="vamos-criar" class="mb-0 flex w-full flex-col justify-between overflow-hidden rounded-t-2xl border border-navy/10 bg-navy-texture p-6 text-pearl-light shadow-atelier sm:p-8 lg:p-10"><div><span class="mb-2 block font-script text-3xl text-champagne">Vamos criar juntas?</span><h3 class="font-serif text-3xl font-semibold">Uma peça com a sua identidade.</h3><p class="mt-4 max-w-3xl text-sm font-light leading-relaxed text-pearl/85">Cada criação começa com uma ideia e ganha forma em diálogo com quem vai vestir. Logo abaixo, você encontra peças que Elisa desenvolveu para outras clientes e que já saíram do imaginário para a realidade — referências concretas para inspirar a sua própria criação.</p><p class="mt-3 max-w-3xl text-sm font-light leading-relaxed text-pearl/85">Envie uma fotografia, um croqui, uma referência ou conte o que imaginou vestir. Elisa avalia a proposta e apresenta as possibilidades de uma peça exclusiva, com a identidade do Ateliê.</p></div><div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><p class="text-xs uppercase tracking-[.2em] text-champagne">Compartilhe sua inspiração • Conheça criações reais • Converse com Elisa</p><a href="https://wa.me/5565999663668?text=Ol%C3%A1%20Elisa!%20Tenho%20uma%20ideia%20de%20pe%C3%A7a%20e%20gostaria%20de%20conversar%20sobre%20uma%20cria%C3%A7%C3%A3o%20exclusiva." target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-pearl-light px-6 py-4 text-xs font-semibold uppercase tracking-[.13em] text-navy transition hover:bg-champagne">Quero criar minha peça ↗</a></div></article><div class="overflow-hidden rounded-b-2xl border-x border-b border-navy/10 bg-pearl-light"><div id="criacoes-forma" class="fade-in-up mx-auto w-full max-w-6xl rounded-2xl border border-navy/10 bg-pearl-light px-4 py-6 shadow-atelier sm:px-8 sm:py-8 lg:px-10">
-          <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span class="text-[10px] font-medium uppercase tracking-[.2em] text-champagne-dark">Feitas no Ateliê</span>
-              <h3 class="mt-1 font-serif text-2xl font-semibold text-navy sm:text-3xl">Criações que já ganharam forma</h3>
-              <p class="mt-1 text-xs text-ink/60 sm:text-sm">Conheça algumas peças desenvolvidas por Elisa Melo.</p>
-            </div>            <div class="flex items-center gap-2">
-              <button type="button" id="btn-carrossel-prev" aria-label="Criação anterior" class="rounded-full border border-navy/20 px-4 py-2 text-xs text-navy transition hover:bg-navy hover:text-pearl-light">← Anterior</button>
-              <button type="button" id="btn-carrossel-next" aria-label="Próxima criação" class="rounded-full border border-navy/20 px-4 py-2 text-xs text-navy transition hover:bg-navy hover:text-pearl-light">Próxima →</button>
-            </div>
-          </div>
-
-          <div id="carrossel-container" class="relative overflow-hidden">
-            <div id="carrossel-trilho" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-            <div id="carrossel-dots" class="mt-5 flex items-center justify-center gap-2"></div>
-          </div>
-          <div id="galeria-completa-container" class="hidden">
-            <div id="galeria-completa-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"></div>
-          </div>
-          <div class="mt-5 flex justify-center">
-            <button type="button" id="btn-ver-mais-vestidos" class="rounded-full border border-navy/25 px-6 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-navy transition hover:bg-navy hover:text-pearl-light">Ver todas as criações</button>
-          </div>
-        </div>
-
-        </div>
-      </div>
-          </div>
+  <div class="mb-8 text-center">
+    <span class="text-[10px] font-medium uppercase tracking-[.2em] text-champagne-dark">Feitas no Ateliê</span>
+    <h3 class="mt-1 font-serif text-2xl font-semibold text-navy sm:text-3xl">Criações que já ganharam forma</h3>
+    <p class="mt-2 text-xs text-ink/60 sm:text-sm">Conheça peças autorais e trabalhos exclusivos desenvolvidos por Elisa Melo.</p>
+  </div>
+  <div class="mb-10 border-b border-navy/10 pb-10">
+    <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><span class="text-[10px] uppercase tracking-[.2em] text-champagne-dark">Identidade e inspiração</span><h4 class="mt-1 font-serif text-2xl font-semibold text-navy sm:text-3xl">Criações Autorais</h4><p class="mt-1 text-sm font-light text-ink/65">Peças concebidas a partir do olhar criativo e da identidade da Elisa.</p></div><div class="flex gap-2"><button type="button" id="autoral-prev" class="rounded-full border border-navy/20 px-4 py-2 text-xs text-navy transition hover:bg-navy hover:text-pearl-light">← Anterior</button><button type="button" id="autoral-next" class="rounded-full border border-navy/20 px-4 py-2 text-xs text-navy transition hover:bg-navy hover:text-pearl-light">Próxima →</button></div></div>
+    <div id="autoral-trilho" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div><div id="autoral-dots" class="mt-5 flex justify-center gap-2"></div><div class="mt-5 flex justify-center"><button id="autoral-ver-tudo" type="button" class="rounded-full border border-navy/25 px-6 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-navy transition hover:bg-navy hover:text-pearl-light">Ver todas as criações autorais</button></div><div id="autoral-grid" class="hidden mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+  </div>
+  <div>
+    <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><span class="text-[10px] uppercase tracking-[.2em] text-champagne-dark">Feitas especialmente para cada mulher</span><h4 class="mt-1 font-serif text-2xl font-semibold text-navy sm:text-3xl">Exclusivas Sob Medida</h4><p class="mt-1 text-sm font-light text-ink/65">Peças únicas desenvolvidas a partir dos desejos, referências e ocasiões de cada cliente.</p></div><div class="flex gap-2"><button type="button" id="medida-prev" class="rounded-full border border-navy/20 px-4 py-2 text-xs text-navy transition hover:bg-navy hover:text-pearl-light">← Anterior</button><button type="button" id="medida-next" class="rounded-full border border-navy/20 px-4 py-2 text-xs text-navy transition hover:bg-navy hover:text-pearl-light">Próxima →</button></div></div>
+    <div id="medida-trilho" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div><div id="medida-dots" class="mt-5 flex justify-center gap-2"></div><div class="mt-5 flex justify-center"><button id="medida-ver-tudo" type="button" class="rounded-full border border-navy/25 px-6 py-3 text-[10px] font-semibold uppercase tracking-[.14em] text-navy transition hover:bg-navy hover:text-pearl-light">Ver todas as exclusivas sob medida</button></div><div id="medida-grid" class="hidden mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+  </div>
+</div>
 </section>
 
     <div id="modal-vestido" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="fecharModalVestido(event)">
@@ -231,128 +219,14 @@
     </div>
 
     <script>
-      (function () {
-        const vestidosAutorais = [
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo1.jpg", titulo: "Criação autoral 01" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo2.jpg", titulo: "Criação autoral 02" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo3.jpg", titulo: "Criação autoral 03" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo4.jpg", titulo: "Criação autoral 04" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo5.jpg", titulo: "Criação autoral 05" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo6.jpg", titulo: "Criação autoral 06" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo7.jpg", titulo: "Criação autoral 07" },
-          { src: "criacoes-que-ja-ganharam-forma/elisamelo8.jpg", titulo: "Criação autoral 08" },
-          { src: "criacoes-que-ja-ganharam-forma/forma (1).jpeg", titulo: "Exclusiva sob medida" },
-          { src: "criacoes-que-ja-ganharam-forma/forma (3).jpeg", titulo: "Exclusiva sob medida" },
-          { src: "criacoes-que-ja-ganharam-forma/forma (4).jpeg", titulo: "Exclusiva sob medida" },
-          { src: "criacoes-que-ja-ganharam-forma/forma1.jpg", titulo: "Exclusiva sob medida" },
-          { src: "criacoes-que-ja-ganharam-forma/forma2.jpg", titulo: "Exclusiva sob medida" },
-          { src: "criacoes-que-ja-ganharam-forma/forma5.jpeg", titulo: "Exclusiva sob medida" }
-        ];
-
-        let indiceAtual = 0;
-        let expandido = false;
-        const trilho = document.getElementById("carrossel-trilho");
-        const dotsContainer = document.getElementById("carrossel-dots");
-        const carrosselContainer = document.getElementById("carrossel-container");
-        const galeriaCompletaContainer = document.getElementById("galeria-completa-container");
-        const galeriaCompletaGrid = document.getElementById("galeria-completa-grid");
-        const btnVerMais = document.getElementById("btn-ver-mais-vestidos");
-        const btnPrev = document.getElementById("btn-carrossel-prev");
-        const btnNext = document.getElementById("btn-carrossel-next");
-        // Permite avançar/voltar com gesto horizontal no celular, além dos botões.
-        let toqueInicialX = 0;
-        let toqueInicialY = 0;
-        carrosselContainer.addEventListener("touchstart", (event) => {
-          if (!event.changedTouches.length) return;
-          toqueInicialX = event.changedTouches[0].clientX;
-          toqueInicialY = event.changedTouches[0].clientY;
-        }, { passive: true });
-        carrosselContainer.addEventListener("touchend", (event) => {
-          if (!event.changedTouches.length) return;
-          const deltaX = event.changedTouches[0].clientX - toqueInicialX;
-          const deltaY = event.changedTouches[0].clientY - toqueInicialY;
-          // Ignora movimentos verticais e toques curtos; reconhece deslize lateral.
-          if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
-          indiceAtual = Math.max(0, Math.min(vestidosAutorais.length - itensPorTela(), indiceAtual + (deltaX < 0 ? 1 : -1)));
-          renderizarCarrossel();
-        }, { passive: true });
-
-        function itensPorTela() {
-          if (window.innerWidth >= 1024) return 3;
-          if (window.innerWidth >= 640) return 2;
-          return 1;
-        }
-
-        function criarCardVestido(item) {
-          return `
-            <button type="button" onclick="abrirModalVestido('${item.src}', '${item.titulo}')" class="group overflow-hidden rounded-xl border border-navy/10 bg-pearl-light text-left shadow-sm transition hover:-translate-y-0.5">
-              <span class="block aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70">
-                <img src="${item.src}" alt="${item.titulo} — peça criada por Elisa Melo" loading="lazy" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105">
-              </span>
-              <span class="block p-3 text-center font-serif text-base font-semibold text-navy">${item.titulo}</span>
-            </button>
-          `;
-        }
-
-        function renderizarCarrossel() {
-          const qtd = itensPorTela();
-          const maxIndice = Math.max(0, vestidosAutorais.length - qtd);
-          if (indiceAtual > maxIndice) indiceAtual = maxIndice;
-          trilho.innerHTML = vestidosAutorais.slice(indiceAtual, indiceAtual + qtd).map(criarCardVestido).join("");
-          dotsContainer.innerHTML = Array.from({ length: maxIndice + 1 }, (_, i) => `
-            <button type="button" aria-label="Ir para criação ${i + 1}" onclick="irParaSlide(${i})" class="h-2.5 rounded-full transition-all ${i === indiceAtual ? "w-6 bg-navy" : "w-2.5 bg-navy/25 hover:bg-navy/50"}"></button>
-          `).join("");
-        }
-
-        function renderizarGaleriaCompleta() {
-          galeriaCompletaGrid.innerHTML = vestidosAutorais.map(criarCardVestido).join("");
-        }
-
-        window.irParaSlide = function (idx) {
-          indiceAtual = idx;
-          renderizarCarrossel();
-        };
-
-        window.abrirModalVestido = function (src, legenda) {
-          const modal = document.getElementById("modal-vestido");
-          document.getElementById("modal-vestido-img").src = src;
-          document.getElementById("modal-vestido-img").alt = legenda + " — peça criada por Elisa Melo";
-          document.getElementById("modal-vestido-legenda").textContent = legenda;
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        };
-
-        window.fecharModalVestido = function () {
-          const modal = document.getElementById("modal-vestido");
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
-        };
-
-        btnPrev.addEventListener("click", function () {
-          const maxIndice = Math.max(0, vestidosAutorais.length - itensPorTela());
-          indiceAtual = indiceAtual <= 0 ? maxIndice : indiceAtual - 1;
-          renderizarCarrossel();
-        });
-
-        btnNext.addEventListener("click", function () {
-          const maxIndice = Math.max(0, vestidosAutorais.length - itensPorTela());
-          indiceAtual = indiceAtual >= maxIndice ? 0 : indiceAtual + 1;
-          renderizarCarrossel();
-        });
-
-        btnVerMais.addEventListener("click", function () {
-          expandido = !expandido;
-          carrosselContainer.classList.toggle("hidden", expandido);
-          galeriaCompletaContainer.classList.toggle("hidden", !expandido);
-          btnPrev.classList.toggle("hidden", expandido);          btnNext.classList.toggle("hidden", expandido);
-          btnVerMais.textContent = expandido ? "Voltar ao carrossel" : "Ver todas as criações";
-        });
-
-        window.addEventListener("resize", renderizarCarrossel);
-        renderizarCarrossel();
-        renderizarGaleriaCompleta();
-      })();
-    </script>
+(function(){
+const autorais=[1,2,3,4,5,6,7,8].map(n=>({src:"criacoes-que-ja-ganharam-forma/elisamelo"+n+".jpg",titulo:"Criação autoral "+String(n).padStart(2,"0")}));
+const sobMedida=["forma (1).jpeg","forma (3).jpeg","forma (4).jpeg","forma1.jpg","forma2.jpg","forma5.jpeg"].map((f,n)=>({src:"criacoes-que-ja-ganharam-forma/"+f,titulo:"Exclusiva sob medida "+String(n+1).padStart(2,"0")}));
+function card(item){return `<button type="button" onclick="abrirModalVestido('${item.src}','${item.titulo}')" class="group overflow-hidden rounded-xl border border-navy/10 bg-pearl-light text-left shadow-sm transition hover:-translate-y-0.5"><span class="block aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70"><img src="${item.src}" alt="${item.titulo} — peça criada por Elisa Melo" loading="lazy" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"></span><span class="block p-3 text-center font-serif text-base font-semibold text-navy">${item.titulo}</span></button>`}
+function setup(prefix,items){let index=0,expanded=false;const track=document.getElementById(prefix+"-trilho"),dots=document.getElementById(prefix+"-dots"),grid=document.getElementById(prefix+"-grid"),all=document.getElementById(prefix+"-ver-tudo");const prev=document.getElementById(prefix+"-prev"),next=document.getElementById(prefix+"-next");function per(){return innerWidth>=1024?3:innerWidth>=640?2:1}function render(){const q=per(),max=Math.max(0,items.length-q);index=Math.min(index,max);track.innerHTML=items.slice(index,index+q).map(card).join("");dots.innerHTML=Array.from({length:max+1},(_,i)=>`<button type="button" aria-label="Ir para slide ${i+1}" onclick="document.getElementById('${prefix}-trilho').dataset.index='${i}';" class="h-2.5 rounded-full ${i===index?'w-6 bg-navy':'w-2.5 bg-navy/25'}"></button>`).join("");dots.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>{index=i;render()}));}prev.addEventListener("click",()=>{index=index<=0?Math.max(0,items.length-per()):index-1;render()});next.addEventListener("click",()=>{index=index>=Math.max(0,items.length-per())?0:index+1;render()});all.addEventListener("click",()=>{expanded=!expanded;track.classList.toggle("hidden",expanded);dots.classList.toggle("hidden",expanded);prev.classList.toggle("hidden",expanded);next.classList.toggle("hidden",expanded);grid.classList.toggle("hidden",!expanded);if(expanded&&!grid.children.length)grid.innerHTML=items.map(card).join("");all.textContent=expanded?"Voltar ao carrossel":"Ver todas as "+(prefix==="autoral"?"criações autorais":"exclusivas sob medida")});addEventListener("resize",render);render()}
+window.abrirModalVestido=function(src,legenda){const modal=document.getElementById("modal-vestido");document.getElementById("modal-vestido-img").src=src;document.getElementById("modal-vestido-img").alt=legenda;document.getElementById("modal-vestido-legenda").textContent=legenda;modal.classList.remove("hidden");modal.classList.add("flex")};window.fecharModalVestido=function(){const modal=document.getElementById("modal-vestido");modal.classList.add("hidden");modal.classList.remove("flex")};setup("autoral",autorais);setup("medida",sobMedida);
+})();
+</script>
   </main>
 
     <section id="projetos-especiais" class="bg-pearl-texture px-4 py-20 sm:px-6 sm:py-28">
