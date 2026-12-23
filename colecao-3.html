@@ -31,5 +31,49 @@
   </main>
   <footer class="bg-[#11152F] px-5 py-7 text-center text-xs text-[#F8F5EF]/60">© Ateliê Elisa Melo • Mato Grosso, Brasil</footer>
   <script>(()=>{document.querySelectorAll('video').forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','')})})();</script>
+<script>
+(()=> {
+  const overlay = document.createElement('div');
+  overlay.id = 'colecao-image-lightbox';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Imagem ampliada da coleção');
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px);background:rgba(10,12,25,.96);';
+  overlay.innerHTML = '<button type="button" aria-label="Fechar imagem ampliada" style="position:absolute;top:16px;right:18px;z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;background:rgba(17,21,47,.7);font:300 30px/1 Arial;cursor:pointer">×</button><img alt="" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 12px 50px rgba(0,0,0,.35)">';
+  document.body.appendChild(overlay);
+  const enlarged = overlay.querySelector('img');
+  const closeButton = overlay.querySelector('button');
+  let previousOverflow = '';
+  function close() {
+    overlay.style.display = 'none';
+    document.body.style.overflow = previousOverflow;
+    enlarged.removeAttribute('src');
+  }
+  function open(img) {
+    enlarged.src = img.currentSrc || img.src;
+    enlarged.alt = img.alt || 'Imagem ampliada da coleção';
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    overlay.style.display = 'flex';
+    closeButton.focus();
+  }
+  document.querySelectorAll('figure.media img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => open(img));
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt || 'Imagem da coleção') + ' — ampliar');
+    img.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open(img);
+      }
+    });
+  });
+  closeButton.addEventListener('click', close);
+  overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && overlay.style.display === 'flex') close(); });
+})();
+</script>
 </body>
 </html>
