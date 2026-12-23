@@ -533,7 +533,7 @@ let vitrineModalItems=[],vitrineModalIndex=0,vitrineModalShowWhatsapp=true;funct
   const resposta=await fetch('REVESTELRV.zip');
   if(!resposta.ok)throw new Error('ZIP não encontrado');
   const zip=await JSZip.loadAsync(await resposta.arrayBuffer());
-  const arquivos=Object.keys(zip.files).filter(nome=>/^[0-9]+\\.jpg$/i.test(nome)).sort((x,y)=>parseInt(x)-parseInt(y));
+  const arquivos=Object.keys(zip.files).filter(nome=>/^[0-9]+\.jpg$/i.test(nome)).sort((x,y)=>parseInt(x)-parseInt(y));
   const itens=[];
   for(const nome of arquivos){
    const blob=await zip.files[nome].async('blob');
