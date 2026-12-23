@@ -536,14 +536,16 @@ let vitrineModalItems=[],vitrineModalIndex=0,vitrineModalShowWhatsapp=true;funct
   const arquivos=Object.keys(zip.files).filter(nome=>/^[0-9]+\.jpg$/i.test(nome)).sort((x,y)=>parseInt(x)-parseInt(y));
   const itens=[];
   for(const nome of arquivos){
+   const numero=parseInt(nome,10);
+   if(numero===7)continue; // Exclui o slide de valores e custos, sem deixar espaço vazio.
    const blob=await zip.files[nome].async('blob');
    const src=URL.createObjectURL(blob);
-   const numero=parseInt(nome,10);
+   const indiceGaleria=itens.length;
    itens.push({src,alt:'Re-Veste Lucas · slide '+String(numero).padStart(2,'0'),label:'Re-Veste Lucas · '+String(numero).padStart(2,'0'),type:'image'});
    const botao=document.createElement('button');botao.type='button';botao.className='group relative aspect-video w-[78%] shrink-0 snap-start overflow-hidden rounded-xl bg-pearl-dark/40 sm:w-[85%]';botao.setAttribute('aria-label','Ampliar slide '+numero);
-   const img=document.createElement('img');img.src=src;img.alt=itens[itens.length-1].alt;img.loading='lazy';img.className='h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]';
+   const img=document.createElement('img');img.src=src;img.alt=itens[indiceGaleria].alt;img.loading='lazy';img.className='h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]';
    const legenda=document.createElement('span');legenda.className='pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/70 to-transparent px-3 pb-3 pt-8 text-left text-[10px] uppercase tracking-wider text-white';legenda.textContent='Re-Veste Lucas · '+String(numero).padStart(2,'0');
-   botao.append(img,legenda);botao.addEventListener('click',()=>window.abrirModalGaleriaUniversal(itens,numero-1));galeria.appendChild(botao);
+   botao.append(img,legenda);botao.addEventListener('click',()=>window.abrirModalGaleriaUniversal(itens,indiceGaleria));galeria.appendChild(botao);
   }
   if(!arquivos.length)galeria.innerHTML='<p class="py-8 text-center text-xs text-ink/50">Não foi possível localizar imagens no ZIP.</p>';
  }catch(erro){galeria.innerHTML='<p class="py-8 text-center text-xs text-ink/50">A galeria não carregou. Atualize a página para tentar novamente.</p>';console.error('Galeria Re-Veste Lucas:',erro);}
