@@ -461,10 +461,13 @@ let vitrineModalItems=[],vitrineModalIndex=0,vitrineModalShowWhatsapp=true;funct
         moldura.className='block aspect-[3/4] w-full overflow-hidden bg-pearl-dark/70';
         let media;
         if(item.tipo==='instagram'){
-          moldura.className+=' flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-navy via-[#594c61] to-[#b27b82] p-4 text-center text-pearl-light';
-          const play=document.createElement('span');play.className='flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-black/20 text-2xl';play.textContent='▶';
-          const marca=document.createElement('span');marca.className='text-[10px] uppercase tracking-[.2em]';marca.textContent='Instagram · Reels';
-          moldura.append(play,marca);
+          moldura.className+=' relative flex flex-col items-center justify-center gap-4 bg-navy p-4 text-center text-pearl-light';
+          const fundo=document.createElement('img');fundo.src='bastidoresflordoipe.png';fundo.alt='';fundo.setAttribute('aria-hidden','true');fundo.loading='lazy';fundo.className='absolute inset-0 h-full w-full object-cover object-center';
+          const camada=document.createElement('span');camada.className='absolute inset-0 bg-navy/40';
+          const conteudo=document.createElement('span');conteudo.className='relative z-10 flex flex-col items-center gap-4';
+          const play=document.createElement('span');play.className='flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-black/25 text-2xl';play.textContent='▶';
+          const marca=document.createElement('span');marca.className='text-[10px] uppercase tracking-[.2em] drop-shadow';marca.textContent='Instagram · Reels';
+          conteudo.append(play,marca);moldura.append(fundo,camada,conteudo);
         }else if(item.tipo==='video'){
           media=document.createElement('video');
           media.src=item.src;media.muted=true;media.playsInline=true;media.preload='metadata';
